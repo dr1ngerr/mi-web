@@ -518,6 +518,13 @@ export const servicePages: SeoLanding[] = [
 
 export const navServicePages = servicePages;
 
+/** Contenido de una página de servicio o de zona por su dirección (evita depender del orden de las listas). */
+export function getSeoLanding(slug: string): SeoLanding {
+  const page = [...servicePages, ...localLandings].find((item) => item.slug === slug);
+  if (!page) throw new Error(`No existe la página de servicio "${slug}"`);
+  return page;
+}
+
 export const localLandings: SeoLanding[] = [
   {
     slug: "desarrollo-web-la-rioja",

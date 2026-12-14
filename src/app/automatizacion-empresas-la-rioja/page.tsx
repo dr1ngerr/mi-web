@@ -1,8 +1,8 @@
 import { LocalServicePage } from "@/components/LocalServicePage";
-import { localLandings } from "@/lib/content";
+import { getSeoLanding } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo";
 
-const page = localLandings[1];
+const page = getSeoLanding("automatizacion-empresas-la-rioja");
 
 export const metadata = buildPageMetadata({
   title: page.metaTitle,

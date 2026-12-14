@@ -27,7 +27,8 @@ const inputClasses =
 
 const labelClasses = "block text-[0.8rem] font-semibold text-ink";
 
-export function Contact() {
+export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
+  const Heading = as;
   const { t } = useLanguage();
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>("idle");
@@ -89,9 +90,9 @@ export function Contact() {
             <span aria-hidden className="h-px w-6 bg-blush" />
             {t.contact.eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl leading-[1.08] font-medium tracking-tight sm:text-4xl">
+          <Heading className="mt-3 font-display text-3xl leading-[1.08] font-medium tracking-tight sm:text-4xl">
             {t.contact.title}
-          </h2>
+          </Heading>
           <p className="mt-4 text-base leading-relaxed text-paper/75">{t.contact.subtitle}</p>
 
           <h3 className="mt-8 text-xs font-bold tracking-[0.18em] text-paper/50 uppercase">

@@ -1,8 +1,8 @@
 import { SeoLandingPage } from "@/components/SeoLandingPage";
-import { servicePages } from "@/lib/content";
+import { getSeoLanding } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo";
 
-const page = servicePages[0];
+const page = getSeoLanding("desarrollo-web");
 
 export const metadata = buildPageMetadata({
   title: page.metaTitle,

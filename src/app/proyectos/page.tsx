@@ -17,7 +17,7 @@ export default function ProyectosPage() {
     <>
       <Navbar />
       <main className="pt-16">
-        <Portfolio />
+        <Portfolio as="h1" />
         <Contact />
       </main>
       <Footer />

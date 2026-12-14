@@ -20,7 +20,7 @@ export default function SobreMiPage() {
     <>
       <Navbar />
       <main className="pt-16">
-        <AboutAndrei />
+        <AboutAndrei as="h1" />
         <Differentiation />
         <Process />
         <Pricing />

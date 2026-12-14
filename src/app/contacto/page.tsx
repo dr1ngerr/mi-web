@@ -18,7 +18,7 @@ export default function ContactoPage() {
     <>
       <Navbar />
       <main className="pt-16">
-        <Contact />
+        <Contact as="h1" />
         <Pricing />
         <FAQ />
       </main>

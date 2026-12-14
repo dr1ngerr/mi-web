@@ -5,7 +5,8 @@ import { siteConfig } from "@/lib/content";
 import { Button } from "./Button";
 import { useLanguage } from "./LanguageProvider";
 
-export function AboutAndrei() {
+export function AboutAndrei({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
+  const Heading = as;
   const { t } = useLanguage();
 
   return (
@@ -38,9 +39,9 @@ export function AboutAndrei() {
             <span aria-hidden className="h-px w-6 bg-wine" />
             {t.about.eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl leading-[1.1] font-medium tracking-tight text-ink sm:text-4xl">
+          <Heading className="mt-3 font-display text-3xl leading-[1.1] font-medium tracking-tight text-ink sm:text-4xl">
             {t.about.title}
-          </h2>
+          </Heading>
           <p className="mt-5 text-base leading-relaxed text-ink-soft">{t.about.story}</p>
           <p className="mt-3 text-base leading-relaxed text-ink-soft">{t.about.story2}</p>
 

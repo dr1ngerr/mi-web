@@ -8,7 +8,8 @@ import { caseStudies } from "@/lib/caseStudies";
 import { isProjectSlug, projectDictionaries } from "@/lib/i18n/projects";
 import { useLanguage } from "./LanguageProvider";
 
-export function Portfolio() {
+export function Portfolio({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
+  const Heading = as;
   const { locale, t } = useLanguage();
   const projects = projectDictionaries[locale];
   const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null);
@@ -30,9 +31,9 @@ export function Portfolio() {
                   <span aria-hidden className="h-px w-6 bg-blush" />
                   {t.work.eyebrow}
                 </p>
-                <h2 className="mt-4 font-display text-3xl leading-tight font-medium tracking-tight sm:text-4xl">
+                <Heading className="mt-4 font-display text-3xl leading-tight font-medium tracking-tight sm:text-4xl">
                   {t.work.title}
-                </h2>
+                </Heading>
                 <p className="mt-4 text-base leading-relaxed text-paper/75">{t.work.subtitle}</p>
 
                 <dl className="mt-8 grid grid-cols-3 border-y border-paper/15">
