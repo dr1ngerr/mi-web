@@ -59,6 +59,11 @@ export type Dictionary = {
     after: string;
     cta: string;
     note: string;
+    reviewsTitle: string;
+    /** Opiniones REALES de usuarios de la aplicación. Vacío = no se muestra nada. */
+    reviews: string[];
+    zoomHint: string;
+    zoomClose: string;
   };
   why: {
     eyebrow: string;
@@ -276,6 +281,10 @@ const es: Dictionary = {
     after: "Un único sistema con permisos por rol, visibilidad por centro e informes al momento.",
     cta: "Leer el caso completo",
     note: "Y esta web también la he diseñado y programado yo.",
+    reviewsTitle: "En uso diario en la empresa",
+    zoomHint: "Ver en grande",
+    zoomClose: "Cerrar",
+    reviews: ["Turnos, fichajes y vacaciones de todos los centros en un solo sitio.", "Cada persona ve solo lo que le corresponde según su rol.", "Informes al momento, sin montar hojas a mano."],
   },
   why: {
     eyebrow: "Por qué conmigo",
@@ -765,6 +774,10 @@ const en: Dictionary = {
     after: "One system with role-based permissions, per-centre visibility and instant reports.",
     cta: "Read the full case",
     note: "And I designed and built this website too.",
+    reviewsTitle: "In daily use at the company",
+    zoomHint: "View larger",
+    zoomClose: "Close",
+    reviews: ["Shifts, clock-ins and holidays for every site in one place.", "Everyone sees only what their role allows.", "Instant reports, no more building spreadsheets by hand."],
   },
   why: {
     eyebrow: "Why me",
@@ -1241,6 +1254,10 @@ const ro: Dictionary = {
     after: "Un singur sistem cu permisiuni pe roluri, vizibilitate pe centru și rapoarte imediate.",
     cta: "Citește cazul complet",
     note: "Și acest site l-am proiectat și programat tot eu.",
+    reviewsTitle: "Folosită zilnic în firmă",
+    zoomHint: "Vezi mărit",
+    zoomClose: "Închide",
+    reviews: ["Ture, pontaje și concedii pentru toate centrele într-un singur loc.", "Fiecare vede doar ce îi permite rolul.", "Rapoarte pe loc, fără tabele făcute de mână."],
   },
   why: {
     eyebrow: "De ce eu",
