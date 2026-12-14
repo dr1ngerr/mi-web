@@ -11,8 +11,8 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
+    <section id="faq" className="py-14 sm:py-20">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 lg:px-8">
         <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} subtitle={t.faq.subtitle} />
 
         <div className="divide-y divide-line border-y border-line">
@@ -24,12 +24,12 @@ export function FAQ() {
               <div key={item.question}>
                 <button
                   type="button"
-                  className="flex min-h-16 w-full items-center justify-between gap-4 py-5 text-left"
+                  className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                 >
-                  <span className="font-display text-lg font-medium text-ink sm:text-xl">
+                  <span className="font-display text-base font-medium text-ink sm:text-lg">
                     {item.question}
                   </span>
                   <span
@@ -42,7 +42,7 @@ export function FAQ() {
                   </span>
                 </button>
                 {isOpen && (
-                  <p id={panelId} className="pr-12 pb-6 text-base leading-relaxed text-ink-soft">
+                  <p id={panelId} className="pr-12 pb-5 text-sm leading-relaxed text-ink-soft">
                     {item.answer}
                   </p>
                 )}

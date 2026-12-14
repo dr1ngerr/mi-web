@@ -84,7 +84,7 @@ code {
 }
 
 .animate-ticker {
-  animation: ticker 40s linear infinite;
+  animation: ticker 55s linear infinite;
 }
 
 /* Aparición suave al cargar la portada */
@@ -101,4 +101,33 @@ code {
 
 .animate-rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Tailwind v4 deja los botones con la flecha: mano en todo lo pulsable */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
+
+/* Aparición de bloques al bajar (la activa ScrollReveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
 }

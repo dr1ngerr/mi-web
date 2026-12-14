@@ -29,7 +29,7 @@ export function SectionHeading({
       </p>
       <h2
         className={cn(
-          "mt-4 font-display text-3xl leading-[1.1] font-medium tracking-tight sm:text-[2.6rem]",
+          "mt-3 font-display text-3xl leading-[1.1] font-medium tracking-tight sm:text-4xl",
           dark ? "text-paper" : "text-ink",
         )}
       >
@@ -38,7 +38,7 @@ export function SectionHeading({
       {subtitle && (
         <p
           className={cn(
-            "mt-4 text-base leading-relaxed sm:text-lg",
+            "mt-3 text-base leading-relaxed",
             dark ? "text-paper/75" : "text-ink-soft",
           )}
         >

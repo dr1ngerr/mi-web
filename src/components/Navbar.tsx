@@ -2,23 +2,25 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, X } from "lucide-react";
-import { siteConfig } from "@/lib/content";
+import { Menu, X } from "lucide-react";
+import { getWhatsAppUrl, siteConfig } from "@/lib/content";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import { Button } from "./Button";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { useLanguage } from "./LanguageProvider";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("");
   const { t } = useLanguage();
 
   const navLinks = [
-    { label: t.nav.services, href: "/#servicios" },
-    { label: t.nav.work, href: "/#caso" },
-    { label: t.nav.pricing, href: "/#precios" },
-    { label: t.nav.about, href: "/#sobre-mi" },
+    { label: t.nav.services, id: "servicios" },
+    { label: t.nav.work, id: "caso" },
+    { label: t.nav.pricing, id: "precios" },
+    { label: t.nav.about, id: "sobre-mi" },
   ];
 
   useEffect(() => {
@@ -35,56 +37,110 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Marca en el menú el apartado que se está viendo
+  useEffect(() => {
+    const ids = ["servicios", "caso", "precios", "sobre-mi"];
+    const visible = new Map<string, boolean>();
+    let observer: IntersectionObserver | undefined;
+
+    // Las secciones se cargan en diferido: esperamos a que existan
+    const start = () => {
+      const sections = ids
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => Boolean(el));
+      if (sections.length < ids.length) return false;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
+          setActiveId(ids.find((id) => visible.get(id)) ?? "");
+        },
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      sections.forEach((section) => observer?.observe(section));
+      return true;
+    };
+
+    if (start()) return () => observer?.disconnect();
+    const timer = window.setInterval(() => {
+      if (start()) window.clearInterval(timer);
+    }, 400);
+    return () => {
+      window.clearInterval(timer);
+      observer?.disconnect();
+    };
+  }, []);
+
+  const whatsappUrl = getWhatsAppUrl(t.whatsappMessage);
+
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-[100] border-b transition-colors duration-300",
+        "fixed inset-x-0 top-0 z-[100] border-b transition-[background-color,border-color,box-shadow] duration-300",
         scrolled || open
-          ? "border-line bg-paper/90 backdrop-blur-md"
+          ? "border-line/80 bg-paper/85 shadow-[0_10px_30px_-24px_rgb(23_20_15/0.45)] backdrop-blur-md"
           : "border-transparent bg-transparent",
       )}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-2.5"
+          className="group flex min-w-0 items-center gap-3"
           onClick={() => setOpen(false)}
         >
           <span
             aria-hidden
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm font-semibold text-paper transition-colors group-hover:bg-wine"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink font-display text-sm font-semibold tracking-tight text-paper transition-colors duration-200 group-hover:bg-wine"
           >
             AB
           </span>
-          <span className="truncate text-base font-semibold tracking-tight text-ink">
-            {siteConfig.name}
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate text-[0.95rem] font-semibold tracking-tight text-ink">
+              {siteConfig.name}
+            </span>
+            <span className="hidden truncate text-[0.7rem] font-medium tracking-wide text-ink-mute sm:block">
+              {t.nav.tagline}
+            </span>
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-8 lg:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="text-sm font-medium text-ink-soft transition-colors hover:text-wine"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const active = activeId === link.id;
+            return (
+              <li key={link.id}>
+                <Link
+                  href={`/#${link.id}`}
+                  aria-current={active ? "location" : undefined}
+                  className={cn(
+                    "relative inline-flex h-10 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200",
+                    "after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:origin-left after:rounded-full after:bg-wine after:transition-transform after:duration-300 after:ease-out",
+                    active
+                      ? "text-ink after:scale-x-100"
+                      : "text-ink-soft after:scale-x-0 hover:text-ink hover:after:scale-x-100",
+                  )}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher className="hidden sm:inline-flex" />
-          <div className="hidden md:block">
-            <Button href="/#contacto" variant="primary" className="min-h-10 py-2.5">
-              {t.nav.cta}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Button>
-          </div>
+          <span aria-hidden className="hidden h-6 w-px bg-line md:block" />
+          <a
+            href={whatsappUrl}
+            onClick={() => trackEvent("whatsapp_click")}
+            className="group hidden h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-paper shadow-sm transition-all duration-200 hover:-translate-y-px hover:bg-[#25D366] hover:text-white hover:shadow-[0_10px_20px_-10px_rgb(37_211_102/0.7)] md:inline-flex"
+          >
+            <WhatsAppIcon className="h-[1.1rem] w-[1.1rem] text-[#25D366] transition-colors duration-200 group-hover:text-white" />
+            WhatsApp
+          </a>
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-ink hover:bg-paper-deep lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5 lg:hidden"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -98,10 +154,10 @@ export function Navbar() {
         <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-paper px-4 pt-2 pb-6 lg:hidden">
           <ul className="flex flex-col">
             {navLinks.map((link) => (
-              <li key={link.href} className="border-b border-line">
+              <li key={link.id} className="border-b border-line">
                 <Link
-                  href={link.href}
-                  className="flex min-h-14 items-center font-display text-2xl text-ink"
+                  href={`/#${link.id}`}
+                  className="flex min-h-14 items-center font-display text-2xl text-ink transition-colors hover:text-wine"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
@@ -113,14 +169,17 @@ export function Navbar() {
             <span className="text-sm font-semibold text-ink-soft">{t.nav.language}</span>
             <LanguageSwitcher />
           </div>
-          <Button
-            href="/#contacto"
-            variant="primary"
-            className="mt-5 min-h-12 w-full text-base"
-            onClick={() => setOpen(false)}
+          <a
+            href={whatsappUrl}
+            onClick={() => {
+              trackEvent("whatsapp_click");
+              setOpen(false);
+            }}
+            className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-base font-semibold text-white"
           >
-            {t.nav.cta}
-          </Button>
+            <WhatsAppIcon className="h-5 w-5" />
+            WhatsApp
+          </a>
         </div>
       )}
     </header>

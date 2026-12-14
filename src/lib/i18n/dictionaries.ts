@@ -12,6 +12,7 @@ export type NeedKey = "web" | "automatizacion" | "software" | "unsure";
 export type Dictionary = {
   positioning: string;
   nav: {
+    tagline: string;
     home: string;
     services: string;
     work: string;
@@ -35,6 +36,7 @@ export type Dictionary = {
     cardLabel: string;
     cardCta: string;
     ticker: string[];
+    sampleLabel: string,
     scrollHint: string;
   };
   services: {
@@ -81,6 +83,21 @@ export type Dictionary = {
       intro: string;
       steps: { name: string; price: string; description: string; includes: string[] }[];
     }[];
+    /** Tarjetas simples de la sección de precios */
+    plans: {
+      name: string;
+      price: string;
+      priceNote: string;
+      description: string;
+      features: string[];
+      need: NeedKey;
+      badge?: string;
+    }[];
+    planCta: string;
+    vatNote: string;
+    /** {plan} se sustituye por el nombre del plan */
+    planPrefill: string;
+    extrasTitle: string;
     catalogTitle: string;
     catalogSubtitle: string;
     catalog: { name: string; price: string; description: string }[];
@@ -155,6 +172,7 @@ export type Dictionary = {
     basedIn: string;
     servicesTitle: string;
     localLinksTitle: string;
+    navTitle: string;
     legalTitle: string;
     legalNotice: string;
     privacy: string;
@@ -169,6 +187,7 @@ export type Dictionary = {
 const es: Dictionary = {
   positioning: "Desarrollo web y automatización con IA para empresas",
   nav: {
+    tagline: "Webs y automatización con IA",
     home: "Inicio",
     services: "Servicios",
     work: "Caso real",
@@ -188,10 +207,11 @@ const es: Dictionary = {
       "Diseño y programo la web, las automatizaciones y el software interno de empresas que quieren vender más y trabajar con menos caos. Hablas conmigo directamente y sabes el precio antes de empezar.",
     primaryCta: "Pide tu auditoría gratis",
     secondaryCta: "Escríbeme por WhatsApp",
-    trust: ["Landing desde 250 €", "Precio y plazos por escrito", "Sin agencia ni comerciales"],
+    trust: ["Landing desde 300 €", "Precio y plazos por escrito", "Sin agencia ni comerciales"],
     cardValue: "191 personas",
     cardLabel: "gestionadas en el sistema que desarrollé, en producción",
     cardCta: "Ver el caso",
+    sampleLabel: "Ejemplo de web para un negocio local",
     scrollHint: "Descubre más",
     ticker: [
       "Presencia online",
@@ -212,7 +232,7 @@ const es: Dictionary = {
     items: {
       web: {
         pain: "«Mi web no me trae clientes»",
-        offer: "Web o landing · desde 250 €",
+        offer: "Web o landing · desde 300 €",
         description:
           "Una web que explica en segundos qué haces, por qué elegirte y cómo pedirte presupuesto. Pensada para móvil y para que Google te encuentre.",
         bullets: [
@@ -223,7 +243,7 @@ const es: Dictionary = {
       },
       automatizacion: {
         pain: "«Perdemos horas copiando datos»",
-        offer: "Automatización con IA · desde 200 €",
+        offer: "Automatización con IA · desde 200 €",
         description:
           "Conecto las herramientas que ya usáis — formularios, email, hojas, WhatsApp — y quito lo repetitivo. La IA solo entra si ahorra tiempo de verdad.",
         bullets: [
@@ -234,7 +254,7 @@ const es: Dictionary = {
       },
       software: {
         pain: "«Excel y los chats ya no dan más de sí»",
-        offer: "Software a medida · desde 1.500 €",
+        offer: "Software a medida · desde 1.500 €",
         description:
           "Una aplicación hecha para cómo trabaja tu equipo: roles, permisos, informes y un único sitio fiable para la información.",
         bullets: [
@@ -289,9 +309,9 @@ const es: Dictionary = {
   },
   pricing: {
     eyebrow: "Precios",
-    title: "El punto de partida depende de dónde está tu empresa",
+    title: "Precios claros, sin sorpresas",
     subtitle:
-      "No todas las empresas empiezan igual. Elige tu situación y te enseño por dónde empezaríamos, qué vendría después y cuánto cuesta.",
+      "Precio cerrado por escrito antes de empezar. Puedes empezar por una sola cosa.",
     launchTitle: "Precios de lanzamiento",
     launchText:
       "Estoy sumando mis primeros proyectos como freelance, así que ahora mis precios son más bajos de lo habitual. Irán subiendo con el tiempo, pero el precio que acordemos se respeta. Precios sin IVA.",
@@ -308,7 +328,7 @@ const es: Dictionary = {
         steps: [
           {
             name: "Landing page",
-            price: "desde 250 €",
+            price: "desde 300 €",
             description: "Una página clara con tu oferta y el contacto siempre a mano.",
             includes: [
               "Diseño a medida en móvil y escritorio",
@@ -318,7 +338,7 @@ const es: Dictionary = {
           },
           {
             name: "Web de varias secciones",
-            price: "desde 450 €",
+            price: "desde 450 €",
             description: "Cuando necesitas contar más: servicios, proyectos, quién eres.",
             includes: [
               "Más páginas y secciones",
@@ -328,7 +348,7 @@ const es: Dictionary = {
           },
           {
             name: "Mantenimiento y mejoras",
-            price: "desde 25 €/mes",
+            price: "desde 25 €/mes",
             description: "Cambios, mejoras y soporte cuando los necesites.",
             includes: ["Soporte y cambios", "Mejoras con el uso real", "SEO e integraciones bajo demanda"],
           },
@@ -349,18 +369,18 @@ const es: Dictionary = {
           },
           {
             name: "Mejoras o rediseño",
-            price: "desde 150 €",
+            price: "desde 150 €",
             description:
               "Aplicamos las mejoras con más impacto, o rehacemos la web si compensa más.",
             includes: [
-              "Mejoras puntuales desde 150 €",
-              "Rediseño completo desde 450 €",
+              "Mejoras puntuales desde 150 €",
+              "Rediseño completo desde 450 €",
               "Solo lo que la auditoría justifica",
             ],
           },
           {
             name: "Mantenimiento y mejoras",
-            price: "desde 25 €/mes",
+            price: "desde 25 €/mes",
             description: "Seguimos afinando con los datos reales de quién te contacta.",
             includes: ["Soporte y cambios", "Mejoras de conversión", "SEO e integraciones bajo demanda"],
           },
@@ -385,7 +405,7 @@ const es: Dictionary = {
           },
           {
             name: "Automatización",
-            price: "desde 200 €",
+            price: "desde 200 €",
             description:
               "Conecto vuestras herramientas y quito el trabajo repetitivo, con IA solo si aporta.",
             includes: [
@@ -396,7 +416,7 @@ const es: Dictionary = {
           },
           {
             name: "Nuevas automatizaciones",
-            price: "desde 40 €/mes",
+            price: "desde 40 €/mes",
             description: "Cuando aparece otro proceso que ordenar, seguimos con él.",
             includes: ["Soporte y ajustes", "Mejoras con el uso real", "Nuevos flujos bajo demanda"],
           },
@@ -417,33 +437,79 @@ const es: Dictionary = {
           },
           {
             name: "Software a medida",
-            price: "desde 1.500 €",
+            price: "desde 1.500 €",
             description: "Una aplicación para vuestro día a día, por fases si hace falta.",
             includes: ["Paneles por rol", "Informes sin hojas a mano", "Entregas por fases"],
           },
           {
             name: "Soporte y evolución",
-            price: "desde 60 €/mes",
+            price: "desde 60 €/mes",
             description: "La herramienta crece con la empresa: nuevos módulos, centros o usuarios.",
             includes: ["Soporte y correcciones", "Nuevas funciones", "Acompañamiento al equipo"],
           },
         ],
       },
     ],
+    plans: [
+      {
+        name: "Tu web",
+        price: "desde 300 €",
+        priceNote: "Web de varias secciones desde 450 €",
+        description: "Para que te encuentren en Google y te contacten en un clic.",
+        features: [
+          "Diseño a medida para móvil y ordenador",
+          "WhatsApp y formulario siempre a mano",
+          "SEO local para salir en tu zona",
+          "Publicación y puesta en marcha incluidas",
+        ],
+        need: "web",
+        badge: "Para empezar",
+      },
+      {
+        name: "Automatización con IA",
+        price: "desde 200 €",
+        priceNote: "Por cada automatización",
+        description: "Quito el trabajo repetitivo conectando las herramientas que ya usáis.",
+        features: [
+          "Avisos y seguimientos que salen solos",
+          "WhatsApp, email y hojas conectados",
+          "IA solo cuando ahorra tiempo de verdad",
+          "Probado con vuestros casos reales",
+        ],
+        need: "automatizacion",
+      },
+      {
+        name: "Software a medida",
+        price: "desde 1.500 €",
+        priceNote: "Por fases, si hace falta",
+        description: "Una aplicación hecha para cómo trabaja tu equipo.",
+        features: [
+          "Paneles y permisos por rol",
+          "Informes sin montar hojas a mano",
+          "Entregas por fases",
+          "Soporte y nuevas funciones",
+        ],
+        need: "software",
+      },
+    ],
+    planCta: "Pedir presupuesto",
+    vatNote: "IVA no incluido",
+    planPrefill: "Hola Andrei. Me interesa: {plan}.",
+    extrasTitle: "También puedes contratar",
     catalogTitle: "Todos los servicios",
     catalogSubtitle: "Puedes contratar cualquiera por separado.",
     catalog: [
       { name: "Auditoría de web o de procesos", price: "Gratis", description: "Qué mejorar primero, por escrito y sin compromiso." },
-      { name: "Landing page", price: "desde 250 €", description: "Una página para captar contactos o lanzar un servicio." },
-      { name: "Web de varias secciones", price: "desde 450 €", description: "Hasta 5 páginas: servicios, proyectos, quién eres." },
-      { name: "Mejoras en tu web", price: "desde 150 €", description: "Mensaje, móvil, velocidad y contacto en tu web actual." },
-      { name: "Rediseño completo", price: "desde 450 €", description: "Tu web rehecha para que traiga clientes." },
-      { name: "SEO local", price: "desde 120 €", description: "Para que te encuentren quienes buscan en tu zona." },
-      { name: "Automatización con IA y WhatsApp", price: "desde 200 €", description: "Por cada flujo: avisos, seguimientos, datos entre herramientas." },
-      { name: "Software a medida", price: "desde 1.500 €", description: "Herramientas internas hechas para tu equipo." },
-      { name: "Mantenimiento web", price: "desde 25 €/mes", description: "Actualizaciones, copias, cambios pequeños y soporte." },
-      { name: "Soporte de automatizaciones y software", price: "desde 40 €/mes", description: "Que todo siga funcionando y mejore con el uso." },
-      { name: "Cambios sueltos", price: "25 €/hora", description: "Sin cuota: pagas solo el tiempo que lleva." },
+      { name: "Landing page", price: "desde 300 €", description: "Una página para captar contactos o lanzar un servicio." },
+      { name: "Web de varias secciones", price: "desde 450 €", description: "Hasta 5 páginas: servicios, proyectos, quién eres." },
+      { name: "Mejoras en tu web", price: "desde 150 €", description: "Mensaje, móvil, velocidad y contacto en tu web actual." },
+      { name: "Rediseño completo", price: "desde 450 €", description: "Tu web rehecha para que traiga clientes." },
+      { name: "SEO local", price: "desde 120 €", description: "Para que te encuentren quienes buscan en tu zona." },
+      { name: "Automatización con IA y WhatsApp", price: "desde 200 €", description: "Por cada flujo: avisos, seguimientos, datos entre herramientas." },
+      { name: "Software a medida", price: "desde 1.500 €", description: "Herramientas internas hechas para tu equipo." },
+      { name: "Mantenimiento web", price: "desde 25 €/mes", description: "Actualizaciones, copias, cambios pequeños y soporte." },
+      { name: "Soporte de automatizaciones y software", price: "desde 40 €/mes", description: "Que todo siga funcionando y mejore con el uso." },
+      { name: "Cambios sueltos", price: "25 €/hora", description: "Sin cuota: pagas solo el tiempo que lleva." },
     ],
     alwaysTitle: "Siempre incluido",
     always: [
@@ -506,7 +572,7 @@ const es: Dictionary = {
       {
         question: "¿Cuánto cuesta una web?",
         answer:
-          "Una landing desde 250 € y una web de varias secciones desde 450 €, sin IVA. Son precios de lanzamiento: te mando el precio cerrado antes de empezar.",
+          "Una landing desde 300 € y una web de varias secciones desde 450 €, sin IVA. Son precios de lanzamiento: te mando el precio cerrado antes de empezar.",
       },
       {
         question: "¿Cuánto tarda un proyecto?",
@@ -590,6 +656,7 @@ const es: Dictionary = {
     basedIn: "Basado en La Rioja. Trabajo con empresas de toda España.",
     servicesTitle: "Servicios",
     localLinksTitle: "En La Rioja",
+    navTitle: "En esta página",
     legalTitle: "Legal",
     legalNotice: "Aviso legal",
     privacy: "Privacidad",
@@ -609,6 +676,7 @@ const es: Dictionary = {
 const en: Dictionary = {
   positioning: "Web development and AI automation for businesses",
   nav: {
+    tagline: "Websites and AI automation",
     home: "Home",
     services: "Services",
     work: "Case study",
@@ -628,10 +696,11 @@ const en: Dictionary = {
       "I design and build the website, automations and internal software for businesses that want to sell more and work with less chaos. You talk to me directly and know the price before we start.",
     primaryCta: "Get your free audit",
     secondaryCta: "Message me on WhatsApp",
-    trust: ["Landing pages from €250", "Fixed price and timeline in writing", "No agency, no salespeople"],
+    trust: ["Landing pages from €300", "Fixed price and timeline in writing", "No agency, no salespeople"],
     cardValue: "191 people",
     cardLabel: "managed in the system I built, in production",
     cardCta: "See the case",
+    sampleLabel: "Example website for a local business",
     scrollHint: "Discover more",
     ticker: [
       "Online presence",
@@ -652,7 +721,7 @@ const en: Dictionary = {
     items: {
       web: {
         pain: "“My website doesn't bring in clients”",
-        offer: "Website or landing page · from €250",
+        offer: "Website or landing page · from €300",
         description:
           "A site that explains in seconds what you do, why choose you and how to ask for a quote. Built for mobile and for Google.",
         bullets: [
@@ -729,9 +798,9 @@ const en: Dictionary = {
   },
   pricing: {
     eyebrow: "Pricing",
-    title: "Where we start depends on where your business is",
+    title: "Clear prices, no surprises",
     subtitle:
-      "Not every business starts in the same place. Pick your situation and I'll show you where we'd begin, what comes next and what it costs.",
+      "A fixed price in writing before we start. You can begin with just one thing.",
     launchTitle: "Launch pricing",
     launchText:
       "I'm taking on my first freelance projects, so my prices are lower than usual right now. They'll go up over time, but the price we agree is the price you pay. Prices exclude VAT.",
@@ -748,7 +817,7 @@ const en: Dictionary = {
         steps: [
           {
             name: "Landing page",
-            price: "from €250",
+            price: "from €300",
             description: "One clear page with your offer and contact always at hand.",
             includes: ["Custom design for mobile and desktop", "Form or WhatsApp", "Launch and setup"],
           },
@@ -857,11 +926,57 @@ const en: Dictionary = {
         ],
       },
     ],
+    plans: [
+      {
+        name: "Your website",
+        price: "from €300",
+        priceNote: "Multi-section website from €450",
+        description: "So people find you on Google and contact you in one click.",
+        features: [
+          "Custom design for mobile and desktop",
+          "WhatsApp and contact form always at hand",
+          "Local SEO to show up in your area",
+          "Publishing and launch included",
+        ],
+        need: "web",
+        badge: "Start here",
+      },
+      {
+        name: "AI automation",
+        price: "from €200",
+        priceNote: "Per automation",
+        description: "I remove repetitive work by connecting the tools you already use.",
+        features: [
+          "Reminders and follow-ups that send themselves",
+          "WhatsApp, email and sheets connected",
+          "AI only where it really saves time",
+          "Tested with your real cases",
+        ],
+        need: "automatizacion",
+      },
+      {
+        name: "Custom software",
+        price: "from €1,500",
+        priceNote: "In phases if needed",
+        description: "An application built around how your team works.",
+        features: [
+          "Dashboards and permissions by role",
+          "Reports without building sheets by hand",
+          "Delivered in phases",
+          "Support and new features",
+        ],
+        need: "software",
+      },
+    ],
+    planCta: "Ask for a quote",
+    vatNote: "VAT not included",
+    planPrefill: "Hi Andrei. I'm interested in: {plan}.",
+    extrasTitle: "You can also hire",
     catalogTitle: "All services",
     catalogSubtitle: "You can hire any of them on its own.",
     catalog: [
       { name: "Website or process audit", price: "Free", description: "What to improve first, in writing and with no commitment." },
-      { name: "Landing page", price: "from €250", description: "One page to win enquiries or launch a service." },
+      { name: "Landing page", price: "from €300", description: "One page to win enquiries or launch a service." },
       { name: "Multi-section website", price: "from €450", description: "Up to 5 pages: services, projects, who you are." },
       { name: "Improvements to your site", price: "from €150", description: "Message, mobile, speed and contact on your current site." },
       { name: "Full redesign", price: "from €450", description: "Your site rebuilt to bring in clients." },
@@ -933,7 +1048,7 @@ const en: Dictionary = {
       {
         question: "How much does a website cost?",
         answer:
-          "A landing page from €250 and a multi-section website from €450, excluding VAT. These are launch prices: I send you a fixed price before we start.",
+          "A landing page from €300 and a multi-section website from €450, excluding VAT. These are launch prices: I send you a fixed price before we start.",
       },
       {
         question: "How long does a project take?",
@@ -1017,6 +1132,7 @@ const en: Dictionary = {
     basedIn: "Based in La Rioja. Working with businesses across Spain.",
     servicesTitle: "Services",
     localLinksTitle: "In La Rioja",
+    navTitle: "On this page",
     legalTitle: "Legal",
     legalNotice: "Legal notice",
     privacy: "Privacy",
@@ -1036,6 +1152,7 @@ const en: Dictionary = {
 const ro: Dictionary = {
   positioning: "Dezvoltare web și automatizare cu AI pentru firme",
   nav: {
+    tagline: "Site-uri și automatizare cu IA",
     home: "Acasă",
     services: "Servicii",
     work: "Caz real",
@@ -1055,10 +1172,11 @@ const ro: Dictionary = {
       "Proiectez și programez site-ul, automatizările și software-ul intern pentru firme care vor să vândă mai mult și să lucreze cu mai puțin haos. Vorbești direct cu mine și știi prețul înainte să începem.",
     primaryCta: "Cere auditul gratuit",
     secondaryCta: "Scrie-mi pe WhatsApp",
-    trust: ["Landing page de la 250 €", "Preț și termene în scris", "Fără agenție, fără agenți de vânzări"],
+    trust: ["Landing page de la 300 €", "Preț și termene în scris", "Fără agenție, fără agenți de vânzări"],
     cardValue: "191 de persoane",
     cardLabel: "gestionate în sistemul pe care l-am dezvoltat, în producție",
     cardCta: "Vezi cazul",
+    sampleLabel: "Exemplu de site pentru o afacere locală",
     scrollHint: "Descoperă mai mult",
     ticker: [
       "Prezență online",
@@ -1079,7 +1197,7 @@ const ro: Dictionary = {
     items: {
       web: {
         pain: "„Site-ul meu nu-mi aduce clienți”",
-        offer: "Site sau landing · de la 250 €",
+        offer: "Site sau landing · de la 300 €",
         description:
           "Un site care explică în câteva secunde ce faci, de ce să te aleagă și cum să-ți ceară o ofertă. Gândit pentru mobil și pentru Google.",
         bullets: [
@@ -1090,7 +1208,7 @@ const ro: Dictionary = {
       },
       automatizacion: {
         pain: "„Pierdem ore copiind date”",
-        offer: "Automatizare cu AI · de la 200 €",
+        offer: "Automatizare cu AI · de la 200 €",
         description:
           "Conectez instrumentele pe care le folosiți deja — formulare, email, tabele, WhatsApp — și elimin munca repetitivă. AI-ul intră doar dacă economisește timp cu adevărat.",
         bullets: [
@@ -1101,7 +1219,7 @@ const ro: Dictionary = {
       },
       software: {
         pain: "„Excelul și chaturile nu mai fac față”",
-        offer: "Software la comandă · de la 1.500 €",
+        offer: "Software la comandă · de la 1.500 €",
         description:
           "O aplicație făcută după cum lucrează echipa ta: roluri, permisiuni, rapoarte și un singur loc de încredere pentru informații.",
         bullets: [
@@ -1156,9 +1274,9 @@ const ro: Dictionary = {
   },
   pricing: {
     eyebrow: "Prețuri",
-    title: "Punctul de plecare depinde de unde se află firma ta",
+    title: "Prețuri clare, fără surprize",
     subtitle:
-      "Nu toate firmele pornesc la fel. Alege-ți situația și îți arăt de unde am începe, ce ar urma și cât costă.",
+      "Preț fix în scris înainte să începem. Poți începe cu un singur lucru.",
     launchTitle: "Prețuri de lansare",
     launchText:
       "Îmi adun primele proiecte ca freelancer, așa că acum prețurile mele sunt mai mici decât de obicei. Vor crește în timp, dar prețul pe care îl stabilim se respectă. Prețuri fără TVA.",
@@ -1175,13 +1293,13 @@ const ro: Dictionary = {
         steps: [
           {
             name: "Landing page",
-            price: "de la 250 €",
+            price: "de la 300 €",
             description: "O pagină clară cu oferta ta și contactul mereu la îndemână.",
             includes: ["Design personalizat pe mobil și desktop", "Formular sau WhatsApp", "Publicare și punere în funcțiune"],
           },
           {
             name: "Site cu mai multe secțiuni",
-            price: "de la 450 €",
+            price: "de la 450 €",
             description: "Când ai mai multe de spus: servicii, proiecte, cine ești.",
             includes: [
               "Mai multe pagini și secțiuni",
@@ -1191,7 +1309,7 @@ const ro: Dictionary = {
           },
           {
             name: "Mentenanță și îmbunătățiri",
-            price: "de la 25 €/lună",
+            price: "de la 25 €/lună",
             description: "Modificări, îmbunătățiri și suport când ai nevoie.",
             includes: ["Suport și modificări", "Îmbunătățiri după utilizarea reală", "SEO și integrări la cerere"],
           },
@@ -1211,17 +1329,17 @@ const ro: Dictionary = {
           },
           {
             name: "Îmbunătățiri sau redesign",
-            price: "de la 150 €",
+            price: "de la 150 €",
             description: "Aplicăm schimbările cu cel mai mare impact sau refacem site-ul dacă merită mai mult.",
             includes: [
-              "Îmbunătățiri punctuale de la 150 €",
-              "Redesign complet de la 450 €",
+              "Îmbunătățiri punctuale de la 150 €",
+              "Redesign complet de la 450 €",
               "Doar ce justifică auditul",
             ],
           },
           {
             name: "Mentenanță și îmbunătățiri",
-            price: "de la 25 €/lună",
+            price: "de la 25 €/lună",
             description: "Continuăm să ajustăm pe baza datelor reale despre cine te contactează.",
             includes: ["Suport și modificări", "Îmbunătățiri de conversie", "SEO și integrări la cerere"],
           },
@@ -1241,7 +1359,7 @@ const ro: Dictionary = {
           },
           {
             name: "Automatizare",
-            price: "de la 200 €",
+            price: "de la 200 €",
             description: "Conectez instrumentele voastre și elimin munca repetitivă, cu AI doar dacă ajută.",
             includes: [
               "Notificări și follow-up-uri automate",
@@ -1251,7 +1369,7 @@ const ro: Dictionary = {
           },
           {
             name: "Automatizări noi",
-            price: "de la 40 €/lună",
+            price: "de la 40 €/lună",
             description: "Când apare alt proces de ordonat, continuăm cu el.",
             includes: ["Suport și ajustări", "Îmbunătățiri după utilizarea reală", "Fluxuri noi la cerere"],
           },
@@ -1271,33 +1389,79 @@ const ro: Dictionary = {
           },
           {
             name: "Software la comandă",
-            price: "de la 1.500 €",
+            price: "de la 1.500 €",
             description: "O aplicație pentru activitatea de zi cu zi, pe etape dacă e nevoie.",
             includes: ["Panouri pe roluri", "Rapoarte fără tabele de mână", "Livrare pe etape"],
           },
           {
             name: "Suport și evoluție",
-            price: "de la 60 €/lună",
+            price: "de la 60 €/lună",
             description: "Instrumentul crește odată cu firma: module, centre sau utilizatori noi.",
             includes: ["Suport și corecturi", "Funcții noi", "Sprijin pentru echipă"],
           },
         ],
       },
     ],
+    plans: [
+      {
+        name: "Site-ul tău",
+        price: "de la 300 €",
+        priceNote: "Site cu mai multe secțiuni de la 450 €",
+        description: "Ca să te găsească pe Google și să te contacteze dintr-un clic.",
+        features: [
+          "Design la comandă pentru mobil și calculator",
+          "WhatsApp și formular mereu la îndemână",
+          "SEO local ca să apari în zona ta",
+          "Publicare și lansare incluse",
+        ],
+        need: "web",
+        badge: "Pentru început",
+      },
+      {
+        name: "Automatizare cu AI",
+        price: "de la 200 €",
+        priceNote: "Pentru fiecare automatizare",
+        description: "Elimin munca repetitivă conectând instrumentele pe care le folosiți deja.",
+        features: [
+          "Notificări și follow-up-uri automate",
+          "WhatsApp, email și tabele conectate",
+          "AI doar unde economisește timp cu adevărat",
+          "Testat pe cazurile voastre reale",
+        ],
+        need: "automatizacion",
+      },
+      {
+        name: "Software la comandă",
+        price: "de la 1.500 €",
+        priceNote: "Pe etape, dacă e nevoie",
+        description: "O aplicație făcută după felul în care lucrează echipa ta.",
+        features: [
+          "Panouri și permisiuni pe roluri",
+          "Rapoarte fără tabele făcute de mână",
+          "Livrare pe etape",
+          "Suport și funcții noi",
+        ],
+        need: "software",
+      },
+    ],
+    planCta: "Cere o ofertă",
+    vatNote: "TVA neinclus",
+    planPrefill: "Bună, Andrei. Mă interesează: {plan}.",
+    extrasTitle: "Mai poți contracta",
     catalogTitle: "Toate serviciile",
     catalogSubtitle: "Le poți contracta pe oricare separat.",
     catalog: [
       { name: "Audit de site sau de procese", price: "Gratuit", description: "Ce să îmbunătățești întâi, în scris și fără obligații." },
-      { name: "Landing page", price: "de la 250 €", description: "O pagină pentru contacte noi sau lansarea unui serviciu." },
-      { name: "Site cu mai multe secțiuni", price: "de la 450 €", description: "Până la 5 pagini: servicii, proiecte, cine ești." },
-      { name: "Îmbunătățiri ale site-ului", price: "de la 150 €", description: "Mesaj, mobil, viteză și contact pe site-ul actual." },
-      { name: "Redesign complet", price: "de la 450 €", description: "Site-ul refăcut ca să aducă clienți." },
-      { name: "SEO local", price: "de la 120 €", description: "Ca să te găsească cei care caută în zona ta." },
-      { name: "Automatizare cu AI și WhatsApp", price: "de la 200 €", description: "Pe flux: notificări, follow-up-uri, date între aplicații." },
-      { name: "Software la comandă", price: "de la 1.500 €", description: "Instrumente interne făcute pentru echipa ta." },
-      { name: "Mentenanță site", price: "de la 25 €/lună", description: "Actualizări, copii de siguranță, modificări mici și suport." },
-      { name: "Suport pentru automatizări și software", price: "de la 40 €/lună", description: "Ca totul să funcționeze și să se îmbunătățească." },
-      { name: "Modificări punctuale", price: "25 €/oră", description: "Fără abonament: plătești doar timpul lucrat." },
+      { name: "Landing page", price: "de la 300 €", description: "O pagină pentru contacte noi sau lansarea unui serviciu." },
+      { name: "Site cu mai multe secțiuni", price: "de la 450 €", description: "Până la 5 pagini: servicii, proiecte, cine ești." },
+      { name: "Îmbunătățiri ale site-ului", price: "de la 150 €", description: "Mesaj, mobil, viteză și contact pe site-ul actual." },
+      { name: "Redesign complet", price: "de la 450 €", description: "Site-ul refăcut ca să aducă clienți." },
+      { name: "SEO local", price: "de la 120 €", description: "Ca să te găsească cei care caută în zona ta." },
+      { name: "Automatizare cu AI și WhatsApp", price: "de la 200 €", description: "Pe flux: notificări, follow-up-uri, date între aplicații." },
+      { name: "Software la comandă", price: "de la 1.500 €", description: "Instrumente interne făcute pentru echipa ta." },
+      { name: "Mentenanță site", price: "de la 25 €/lună", description: "Actualizări, copii de siguranță, modificări mici și suport." },
+      { name: "Suport pentru automatizări și software", price: "de la 40 €/lună", description: "Ca totul să funcționeze și să se îmbunătățească." },
+      { name: "Modificări punctuale", price: "25 €/oră", description: "Fără abonament: plătești doar timpul lucrat." },
     ],
     alwaysTitle: "Mereu inclus",
     always: [
@@ -1360,7 +1524,7 @@ const ro: Dictionary = {
       {
         question: "Cât costă un site?",
         answer:
-          "Un landing page de la 250 € și un site cu mai multe secțiuni de la 450 €, fără TVA. Sunt prețuri de lansare: îți trimit prețul fix înainte să începem.",
+          "Un landing page de la 300 € și un site cu mai multe secțiuni de la 450 €, fără TVA. Sunt prețuri de lansare: îți trimit prețul fix înainte să începem.",
       },
       {
         question: "Cât durează un proiect?",
@@ -1444,6 +1608,7 @@ const ro: Dictionary = {
     basedIn: "Cu sediul în La Rioja. Lucrez cu firme din toată Spania.",
     servicesTitle: "Servicii",
     localLinksTitle: "În La Rioja",
+    navTitle: "Pe această pagină",
     legalTitle: "Legal",
     legalNotice: "Mențiuni legale",
     privacy: "Confidențialitate",

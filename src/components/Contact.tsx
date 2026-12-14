@@ -2,8 +2,8 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import { getWhatsAppUrl } from "@/lib/content";
+import { ArrowRight, Check, CircleCheck, CircleQuestionMark, Globe, LayoutDashboard, Lock, Mail, Workflow } from "lucide-react";
+import { getWhatsAppUrl, siteConfig } from "@/lib/content";
 import { trackEvent } from "@/lib/analytics";
 import { CONTACT_PREFILL_EVENT, type ContactPrefill } from "@/lib/contactPrefill";
 import type { NeedKey } from "@/lib/i18n/dictionaries";
@@ -13,14 +13,19 @@ import { useLanguage } from "./LanguageProvider";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-const needKeys: NeedKey[] = ["web", "automatizacion", "software", "unsure"];
+const needOptions: { key: NeedKey; Icon: typeof Globe }[] = [
+  { key: "web", Icon: Globe },
+  { key: "automatizacion", Icon: Workflow },
+  { key: "software", Icon: LayoutDashboard },
+  { key: "unsure", Icon: CircleQuestionMark },
+];
 
 const emptyForm = { need: "" as NeedKey | "", site: "", name: "", email: "", message: "", website: "" };
 
 const inputClasses =
-  "mt-2 min-h-12 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-ink-mute focus:border-wine focus:bg-card focus:outline-none focus:ring-2 focus:ring-wine/20";
+  "mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper/60 px-3.5 py-2.5 text-[0.95rem] text-ink transition-colors duration-200 placeholder:text-ink-mute/80 hover:border-ink/25 focus:border-wine focus:bg-card focus:outline-none focus:ring-4 focus:ring-wine/10";
 
-const labelClasses = "block text-sm font-semibold text-ink";
+const labelClasses = "block text-[0.8rem] font-semibold text-ink";
 
 export function Contact() {
   const { t } = useLanguage();
@@ -77,192 +82,208 @@ export function Contact() {
   }
 
   return (
-    <section id="contacto" className="bg-ink py-20 pb-28 text-paper sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
-        <div>
+    <section id="contacto" className="bg-ink py-14 pb-24 text-paper sm:py-20">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-8">
+        <div className="lg:pt-2">
           <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-blush uppercase">
             <span aria-hidden className="h-px w-6 bg-blush" />
             {t.contact.eyebrow}
           </p>
-          <h2 className="mt-4 font-display text-4xl leading-[1.05] font-medium tracking-tight sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl leading-[1.08] font-medium tracking-tight sm:text-4xl">
             {t.contact.title}
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-paper/75">{t.contact.subtitle}</p>
+          <p className="mt-4 text-base leading-relaxed text-paper/75">{t.contact.subtitle}</p>
 
-          <h3 className="mt-10 text-xs font-bold tracking-[0.18em] text-paper/50 uppercase">
+          <h3 className="mt-8 text-xs font-bold tracking-[0.18em] text-paper/50 uppercase">
             {t.contact.auditTitle}
           </h3>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-3 space-y-2.5">
             {t.contact.auditItems.map((item) => (
-              <li key={item} className="flex gap-3 text-base text-paper/90">
-                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-wine">
-                  <Check className="h-3 w-3 text-white" strokeWidth={3} aria-hidden />
-                </span>
+              <li key={item} className="flex gap-3 text-sm text-paper/90">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-blush" strokeWidth={2.5} aria-hidden />
                 {item}
               </li>
             ))}
           </ul>
 
-          <div className="mt-10 border-t border-paper/15 pt-8">
+          <div className="mt-8 space-y-3 border-t border-paper/15 pt-6">
             <p className="text-sm text-paper/60">{t.contact.preferChat}</p>
-            <a
-              href={getWhatsAppUrl(t.whatsappMessage)}
-              onClick={() => trackEvent("whatsapp_click")}
-              className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full border border-paper/25 px-5 py-3 text-base font-semibold text-paper transition-colors hover:border-[#25D366] hover:bg-[#25D366]/10"
-            >
-              <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
-              {t.contact.whatsapp}
-            </a>
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+              <a
+                href={getWhatsAppUrl(t.whatsappMessage)}
+                onClick={() => trackEvent("whatsapp_click")}
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/20 px-4 text-sm font-semibold text-paper transition-colors duration-200 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
+              >
+                <WhatsAppIcon className="h-[1.1rem] w-[1.1rem] text-[#25D366] transition-colors group-hover:text-white" />
+                {t.contact.whatsapp}
+              </a>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/20 px-4 text-sm font-semibold text-paper transition-colors duration-200 hover:border-paper hover:bg-paper hover:text-ink"
+              >
+                <Mail className="h-4 w-4" aria-hidden />
+                {siteConfig.email}
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="rounded-3xl bg-card p-6 text-ink sm:p-9">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <fieldset>
-              <legend className={labelClasses}>{t.contact.needLabel}</legend>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {needKeys.map((key) => {
-                  const active = form.need === key;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setForm({ ...form, need: active ? "" : key })}
-                      className={cn(
-                        "min-h-10 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                        active
-                          ? "border-wine bg-wine text-white"
-                          : "border-line bg-paper text-ink hover:border-ink/40",
-                      )}
-                    >
-                      {t.contact.needs[key]}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
+        <div className="rounded-3xl bg-card p-6 text-ink shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] ring-1 ring-black/5 sm:p-8">
+          {status === "success" ? (
+            <div role="status" className="flex min-h-[26rem] flex-col items-center justify-center text-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <CircleCheck className="h-7 w-7" aria-hidden />
+              </span>
+              <p className="mt-5 max-w-xs font-display text-2xl font-medium text-ink">{t.contact.success}</p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <fieldset>
+                <legend className={labelClasses}>{t.contact.needLabel}</legend>
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  {needOptions.map(({ key, Icon }) => {
+                    const active = form.need === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setForm({ ...form, need: active ? "" : key })}
+                        className={cn(
+                          "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-all duration-200",
+                          active
+                            ? "border-wine bg-wine-soft text-wine shadow-[inset_0_0_0_1px_var(--color-wine)]"
+                            : "border-line bg-paper/60 text-ink hover:border-ink/30 hover:bg-paper",
+                        )}
+                      >
+                        <Icon
+                          className={cn("h-4 w-4 shrink-0", active ? "text-wine" : "text-ink-mute")}
+                          aria-hidden
+                        />
+                        {t.contact.needs[key]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
-            <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className={labelClasses}>
+                    {t.contact.name}
+                  </label>
+                  <input
+                    id="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    maxLength={100}
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className={inputClasses}
+                    placeholder={t.contact.namePlaceholder}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="email" className={labelClasses}>
+                    {t.contact.email}
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    maxLength={200}
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className={inputClasses}
+                    placeholder={t.contact.emailPlaceholder}
+                  />
+                </div>
+              </div>
+
               <div>
-                <label htmlFor="name" className={labelClasses}>
-                  {t.contact.name}
+                <label htmlFor="site" className={labelClasses}>
+                  {t.contact.site}{" "}
+                  <span className="font-normal text-ink-mute">({t.contact.optional})</span>
                 </label>
                 <input
-                  id="name"
+                  id="site"
                   type="text"
-                  required
-                  autoComplete="name"
-                  maxLength={100}
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  inputMode="url"
+                  autoComplete="url"
+                  maxLength={200}
+                  value={form.site}
+                  onChange={(e) => setForm({ ...form, site: e.target.value })}
                   className={inputClasses}
-                  placeholder={t.contact.namePlaceholder}
+                  placeholder={t.contact.sitePlaceholder}
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className={labelClasses}>
-                  {t.contact.email}
+                <label htmlFor="message" className={labelClasses}>
+                  {t.contact.message}
                 </label>
-                <input
-                  id="email"
-                  type="email"
+                <textarea
+                  id="message"
                   required
-                  autoComplete="email"
-                  maxLength={200}
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className={inputClasses}
-                  placeholder={t.contact.emailPlaceholder}
+                  rows={4}
+                  maxLength={5000}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  className={`${inputClasses} resize-none`}
+                  placeholder={t.contact.messagePlaceholder}
                 />
               </div>
-            </div>
 
-            <div>
-              <label htmlFor="site" className={labelClasses}>
-                {t.contact.site}{" "}
-                <span className="font-normal text-ink-mute">({t.contact.optional})</span>
-              </label>
-              <input
-                id="site"
-                type="text"
-                inputMode="url"
-                autoComplete="url"
-                maxLength={200}
-                value={form.site}
-                onChange={(e) => setForm({ ...form, site: e.target.value })}
-                className={inputClasses}
-                placeholder={t.contact.sitePlaceholder}
-              />
-            </div>
+              {/* Trampa para bots: oculta a personas y lectores de pantalla */}
+              <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Website</label>
+                <input
+                  id="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={(e) => setForm({ ...form, website: e.target.value })}
+                />
+              </div>
 
-            <div>
-              <label htmlFor="message" className={labelClasses}>
-                {t.contact.message}
-              </label>
-              <textarea
-                id="message"
-                required
-                rows={4}
-                maxLength={5000}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className={`${inputClasses} resize-none`}
-                placeholder={t.contact.messagePlaceholder}
-              />
-            </div>
-
-            {/* Trampa para bots: oculta a personas y lectores de pantalla */}
-            <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-              <label htmlFor="website">Website</label>
-              <input
-                id="website"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={form.website}
-                onChange={(e) => setForm({ ...form, website: e.target.value })}
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="group inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-wine px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-wine-dark disabled:cursor-not-allowed disabled:opacity-70"
-            >
-              {status === "loading" ? t.contact.sending : t.contact.submit}
-              {status !== "loading" && (
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              {status === "error" && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
+                >
+                  {t.contact.error}
+                </p>
               )}
-            </button>
 
-            <p className="text-xs leading-relaxed text-ink-mute">
-              {t.contact.privacy}{" "}
-              <Link href="/privacidad" className="font-medium text-wine underline underline-offset-2">
-                {t.contact.privacyLink}
-              </Link>
-              .
-            </p>
+              <div className="space-y-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="group inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-wine px-6 text-base font-semibold text-white shadow-[0_12px_24px_-14px_rgb(140_29_47/0.9)] transition-all duration-200 hover:-translate-y-px hover:bg-wine-dark disabled:translate-y-0 disabled:cursor-wait disabled:opacity-70"
+                >
+                  {status === "loading" ? t.contact.sending : t.contact.submit}
+                  {status !== "loading" && (
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+                  )}
+                </button>
 
-            {status === "success" && (
-              <p
-                role="status"
-                className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900"
-              >
-                {t.contact.success}
-              </p>
-            )}
-
-            {status === "error" && (
-              <p
-                role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
-              >
-                {t.contact.error}
-              </p>
-            )}
-          </form>
+                <p className="flex items-start justify-center gap-1.5 text-center text-xs leading-relaxed text-ink-mute">
+                  <Lock className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
+                  <span>
+                    {t.contact.privacy}{" "}
+                    <Link href="/privacidad" className="font-medium text-wine underline underline-offset-2">
+                      {t.contact.privacyLink}
+                    </Link>
+                    .
+                  </span>
+                </p>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

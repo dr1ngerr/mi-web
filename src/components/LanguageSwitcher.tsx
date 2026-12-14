@@ -82,7 +82,10 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-card px-2.5 text-ink transition-colors hover:bg-paper-deep"
+        className={cn(
+          "inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-ink transition-colors duration-200 hover:bg-ink/5",
+          open && "bg-ink/5",
+        )}
       >
         <CurrentFlag className="h-4 w-6 rounded-[2px] shadow-sm" />
         <ChevronDown

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { localLandings, navServicePages, siteConfig } from "@/lib/content";
+import { navServicePages, siteConfig } from "@/lib/content";
 import { CookieSettingsButton } from "./CookieSettingsButton";
 import { useLanguage } from "./LanguageProvider";
 
@@ -22,14 +22,25 @@ function GitHubIcon({ className }: { className?: string }) {
 }
 
 const linkClasses = "text-sm text-paper/60 transition-colors hover:text-blush";
+const legalLinkClasses = "text-xs text-paper/45 transition-colors hover:text-blush";
 
 export function Footer() {
   const { t } = useLanguage();
 
+  // Todo se explica en la portada: el pie solo lleva a sus apartados
+  const pageSections = [
+    { label: t.nav.services, href: "/#servicios" },
+    { label: t.nav.work, href: "/#caso" },
+    { label: t.nav.pricing, href: "/#precios" },
+    { label: t.nav.about, href: "/#sobre-mi" },
+    { label: t.faq.title, href: "/#faq" },
+    { label: t.contact.eyebrow, href: "/#contacto" },
+  ];
+
   return (
-    <footer className="border-t border-paper/10 bg-ink pt-16 pb-10 text-paper">
+    <footer className="bg-[#0e0c09] pt-10 pb-6 text-paper">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[0.9fr_1.8fr_0.9fr] lg:gap-12">
           <div>
             <Link href="/" className="flex items-center gap-2.5">
               <span
@@ -40,11 +51,14 @@ export function Footer() {
               </span>
               <span className="text-base font-semibold">{siteConfig.name}</span>
             </Link>
-            <p className="mt-5 max-w-xs font-display text-xl leading-snug text-paper/85 italic">
-              {t.footer.tagline}
-            </p>
-            <p className="mt-4 text-sm text-paper/60">{t.footer.basedIn}</p>
-            <div className="mt-5 flex items-center gap-1">
+            <p className="mt-4 max-w-xs text-sm text-paper/55">{t.footer.basedIn}</p>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="mt-1 inline-block text-sm text-paper/80 transition-colors hover:text-blush"
+            >
+              {siteConfig.email}
+            </a>
+            <div className="mt-3 -ml-2 flex items-center gap-1">
               <a
                 href={siteConfig.linkedin}
                 target="_blank"
@@ -70,12 +84,10 @@ export function Footer() {
             <p className="text-xs font-bold tracking-[0.18em] text-paper/45 uppercase">
               {t.footer.servicesTitle}
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
               {navServicePages.map((page) => (
-                <li key={page.slug}>
-                  <Link href={`/${page.slug}`} className={linkClasses}>
-                    {page.title}
-                  </Link>
+                <li key={page.slug} className="text-sm text-paper/60">
+                  {page.title}
                 </li>
               ))}
             </ul>
@@ -83,54 +95,47 @@ export function Footer() {
 
           <div>
             <p className="text-xs font-bold tracking-[0.18em] text-paper/45 uppercase">
-              {t.footer.localLinksTitle}
+              {t.footer.navTitle}
             </p>
             <ul className="mt-4 space-y-2.5">
-              {localLandings.map((page) => (
-                <li key={page.slug}>
-                  <Link href={`/${page.slug}`} className={linkClasses}>
-                    {page.title}
+              {pageSections.map((section) => (
+                <li key={section.href}>
+                  <Link href={section.href} className={linkClasses}>
+                    {section.label}
                   </Link>
                 </li>
               ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-bold tracking-[0.18em] text-paper/45 uppercase">
-              {t.footer.legalTitle}
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              <li>
-                <Link href="/aviso-legal" className={linkClasses}>
-                  {t.footer.legalNotice}
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacidad" className={linkClasses}>
-                  {t.footer.privacy}
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookies" className={linkClasses}>
-                  {t.footer.cookies}
-                </Link>
-              </li>
-              <li>
-                <CookieSettingsButton className={linkClasses} />
-              </li>
-              <li>
-                <a href={`mailto:${siteConfig.email}`} className={linkClasses}>
-                  {siteConfig.email}
-                </a>
-              </li>
             </ul>
           </div>
         </div>
 
-        <p className="mt-14 border-t border-paper/10 pt-6 text-xs text-paper/45">
-          © {siteConfig.year} {siteConfig.name}. {t.footer.rights}
-        </p>
+        <div className="mt-8 flex flex-col gap-3 border-t border-paper/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-paper/45">
+            © {siteConfig.year} {siteConfig.name}. {t.footer.rights}
+          </p>
+          <nav aria-label={t.footer.legalTitle}>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              <li>
+                <Link href="/aviso-legal" className={legalLinkClasses}>
+                  {t.footer.legalNotice}
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacidad" className={legalLinkClasses}>
+                  {t.footer.privacy}
+                </Link>
+              </li>
+              <li>
+                <Link href="/cookies" className={legalLinkClasses}>
+                  {t.footer.cookies}
+                </Link>
+              </li>
+              <li>
+                <CookieSettingsButton className={legalLinkClasses} />
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
   );

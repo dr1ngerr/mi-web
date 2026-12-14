@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { siteConfig } from "@/lib/content";
 
 const Services = dynamic(() =>
@@ -72,6 +73,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <ScrollReveal />
     </>
   );
 }
