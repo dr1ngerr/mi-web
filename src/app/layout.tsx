@@ -63,6 +63,10 @@ export const metadata: Metadata = {
     description,
   },
   category: "technology",
+  // Verificación de propiedad en Bing Webmaster Tools (ChatGPT y Copilot buscan a través de Bing)
+  verification: {
+    other: { "msvalidate.01": "CB9B8C247727DC47CC1A223C7CD8C518" },
+  },
   keywords: [
     "Andrei Benedec",
     "desarrollo web La Rioja",
