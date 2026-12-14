@@ -41,11 +41,14 @@ export function FAQ() {
                     <Plus className="h-4 w-4" />
                   </span>
                 </button>
-                {isOpen && (
-                  <p id={panelId} className="pr-12 pb-5 text-sm leading-relaxed text-ink-soft">
-                    {item.answer}
-                  </p>
-                )}
+                {/* La respuesta está siempre en el HTML (Google y asistentes de IA la leen); solo se oculta a la vista */}
+                <p
+                  id={panelId}
+                  hidden={!isOpen}
+                  className="pr-12 pb-5 text-sm leading-relaxed text-ink-soft"
+                >
+                  {item.answer}
+                </p>
               </div>
             );
           })}

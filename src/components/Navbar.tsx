@@ -21,6 +21,8 @@ export function Navbar() {
     { label: t.nav.work, id: "caso" },
     { label: t.nav.pricing, id: "precios" },
     { label: t.nav.about, id: "sobre-mi" },
+    { label: t.nav.faq, id: "faq" },
+    { label: t.nav.contact, id: "contacto" },
   ];
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function Navbar() {
 
   // Marca en el menú el apartado que se está viendo
   useEffect(() => {
-    const ids = ["servicios", "caso", "precios", "sobre-mi"];
+    const ids = ["servicios", "caso", "precios", "sobre-mi", "faq", "contacto"];
     const visible = new Map<string, boolean>();
     let observer: IntersectionObserver | undefined;
 
@@ -104,7 +106,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center lg:flex">
           {navLinks.map((link) => {
             const active = activeId === link.id;
             return (
@@ -113,8 +115,8 @@ export function Navbar() {
                   href={`/#${link.id}`}
                   aria-current={active ? "location" : undefined}
                   className={cn(
-                    "relative inline-flex h-10 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200",
-                    "after:absolute after:inset-x-4 after:bottom-1.5 after:h-0.5 after:origin-left after:rounded-full after:bg-wine after:transition-transform after:duration-300 after:ease-out",
+                    "relative inline-flex h-10 items-center rounded-full px-3 text-sm font-medium xl:px-4 transition-colors duration-200",
+                    "after:absolute after:inset-x-3 after:bottom-1.5 xl:after:inset-x-4 after:h-0.5 after:origin-left after:rounded-full after:bg-wine after:transition-transform after:duration-300 after:ease-out",
                     active
                       ? "text-ink after:scale-x-100"
                       : "text-ink-soft after:scale-x-0 hover:text-ink hover:after:scale-x-100",

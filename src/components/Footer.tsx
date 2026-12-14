@@ -86,8 +86,13 @@ export function Footer() {
             </p>
             <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
               {navServicePages.map((page) => (
-                <li key={page.slug} className="text-sm text-paper/60">
-                  {page.title}
+                <li key={page.slug}>
+                  <Link
+                    href={`/${page.slug}`}
+                    className="text-sm text-paper/60 transition-colors hover:text-paper"
+                  >
+                    {page.title}
+                  </Link>
                 </li>
               ))}
             </ul>

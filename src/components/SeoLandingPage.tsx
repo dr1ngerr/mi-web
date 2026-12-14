@@ -7,6 +7,8 @@ import { Footer } from "./Footer";
 import { Contact } from "./Contact";
 import { WhatsAppFloat } from "./WhatsAppFloat";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { PageJsonLd } from "./JsonLd";
+import { landingGraph } from "@/lib/structuredData";
 
 const relatedProjectsByService: Record<string, { href: string; label: string }[]> = {
   "desarrollo-web": [
@@ -47,6 +49,7 @@ export function SeoLandingPage({ page }: { page: SeoLanding }) {
 
   return (
     <>
+      <PageJsonLd graph={landingGraph(page)} />
       <Navbar />
       <main>
         <section className="border-b border-line pt-28 pb-16 sm:pt-32 sm:pb-20">

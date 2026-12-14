@@ -18,6 +18,7 @@ export type Dictionary = {
     work: string;
     pricing: string;
     about: string;
+    faq: string;
     contact: string;
     cta: string;
     openMenu: string;
@@ -198,6 +199,7 @@ const es: Dictionary = {
     work: "Caso real",
     pricing: "Precios",
     about: "Sobre mí",
+    faq: "Dudas",
     contact: "Contacto",
     cta: "Auditoría gratis",
     openMenu: "Abrir menú",
@@ -259,7 +261,7 @@ const es: Dictionary = {
       },
       software: {
         pain: "«Excel y los chats ya no dan más de sí»",
-        offer: "Software a medida · desde 1.500 €",
+        offer: "Software a medida · desde 650 €",
         description:
           "Una aplicación hecha para cómo trabaja tu equipo: roles, permisos, informes y un único sitio fiable para la información.",
         bullets: [
@@ -446,7 +448,7 @@ const es: Dictionary = {
           },
           {
             name: "Software a medida",
-            price: "desde 1.500 €",
+            price: "desde 650 €",
             description: "Una aplicación para vuestro día a día, por fases si hace falta.",
             includes: ["Paneles por rol", "Informes sin hojas a mano", "Entregas por fases"],
           },
@@ -489,7 +491,7 @@ const es: Dictionary = {
       },
       {
         name: "Software a medida",
-        price: "desde 1.500 €",
+        price: "desde 650 €",
         priceNote: "Por fases, si hace falta",
         description: "Una aplicación hecha para cómo trabaja tu equipo.",
         features: [
@@ -515,7 +517,7 @@ const es: Dictionary = {
       { name: "Rediseño completo", price: "desde 450 €", description: "Tu web rehecha para que traiga clientes." },
       { name: "SEO local", price: "desde 120 €", description: "Para que te encuentren quienes buscan en tu zona." },
       { name: "Automatización con IA y WhatsApp", price: "desde 200 €", description: "Por cada flujo: avisos, seguimientos, datos entre herramientas." },
-      { name: "Software a medida", price: "desde 1.500 €", description: "Herramientas internas hechas para tu equipo." },
+      { name: "Software a medida", price: "desde 650 €", description: "Herramientas internas hechas para tu equipo." },
       { name: "Mantenimiento web", price: "desde 25 €/mes", description: "Actualizaciones, copias, cambios pequeños y soporte." },
       { name: "Soporte de automatizaciones y software", price: "desde 40 €/mes", description: "Que todo siga funcionando y mejore con el uso." },
       { name: "Cambios sueltos", price: "25 €/hora", description: "Sin cuota: pagas solo el tiempo que lleva." },
@@ -691,6 +693,7 @@ const en: Dictionary = {
     work: "Case study",
     pricing: "Pricing",
     about: "About",
+    faq: "FAQ",
     contact: "Contact",
     cta: "Free audit",
     openMenu: "Open menu",
@@ -752,7 +755,7 @@ const en: Dictionary = {
       },
       software: {
         pain: "“Spreadsheets and chats can't keep up”",
-        offer: "Custom software · from €1,500",
+        offer: "Custom software · from €650",
         description:
           "An application built around how your team works: roles, permissions, reports and one reliable place for your information.",
         bullets: [
@@ -926,7 +929,7 @@ const en: Dictionary = {
           },
           {
             name: "Custom software",
-            price: "from €1,500",
+            price: "from €650",
             description: "An application for your day-to-day, in phases if needed.",
             includes: ["Role-based dashboards", "Reports without manual spreadsheets", "Delivered in phases"],
           },
@@ -969,7 +972,7 @@ const en: Dictionary = {
       },
       {
         name: "Custom software",
-        price: "from €1,500",
+        price: "from €650",
         priceNote: "In phases if needed",
         description: "An application built around how your team works.",
         features: [
@@ -995,7 +998,7 @@ const en: Dictionary = {
       { name: "Full redesign", price: "from €450", description: "Your site rebuilt to bring in clients." },
       { name: "Local SEO", price: "from €120", description: "So people searching in your area find you." },
       { name: "AI and WhatsApp automation", price: "from €200", description: "Per workflow: reminders, follow-ups, data between tools." },
-      { name: "Custom software", price: "from €1,500", description: "Internal tools built for your team." },
+      { name: "Custom software", price: "from €650", description: "Internal tools built for your team." },
       { name: "Website maintenance", price: "from €25/month", description: "Updates, backups, small changes and support." },
       { name: "Automation and software support", price: "from €40/month", description: "Keeping everything running and improving with use." },
       { name: "One-off changes", price: "€25/hour", description: "No subscription: you only pay for the time it takes." },
@@ -1171,6 +1174,7 @@ const ro: Dictionary = {
     work: "Caz real",
     pricing: "Prețuri",
     about: "Despre mine",
+    faq: "Întrebări",
     contact: "Contact",
     cta: "Audit gratuit",
     openMenu: "Deschide meniul",
@@ -1232,7 +1236,7 @@ const ro: Dictionary = {
       },
       software: {
         pain: "„Excelul și chaturile nu mai fac față”",
-        offer: "Software la comandă · de la 1.500 €",
+        offer: "Software la comandă · de la 650 €",
         description:
           "O aplicație făcută după cum lucrează echipa ta: roluri, permisiuni, rapoarte și un singur loc de încredere pentru informații.",
         bullets: [
@@ -1406,7 +1410,7 @@ const ro: Dictionary = {
           },
           {
             name: "Software la comandă",
-            price: "de la 1.500 €",
+            price: "de la 650 €",
             description: "O aplicație pentru activitatea de zi cu zi, pe etape dacă e nevoie.",
             includes: ["Panouri pe roluri", "Rapoarte fără tabele de mână", "Livrare pe etape"],
           },
@@ -1449,7 +1453,7 @@ const ro: Dictionary = {
       },
       {
         name: "Software la comandă",
-        price: "de la 1.500 €",
+        price: "de la 650 €",
         priceNote: "Pe etape, dacă e nevoie",
         description: "O aplicație făcută după felul în care lucrează echipa ta.",
         features: [
@@ -1475,7 +1479,7 @@ const ro: Dictionary = {
       { name: "Redesign complet", price: "de la 450 €", description: "Site-ul refăcut ca să aducă clienți." },
       { name: "SEO local", price: "de la 120 €", description: "Ca să te găsească cei care caută în zona ta." },
       { name: "Automatizare cu AI și WhatsApp", price: "de la 200 €", description: "Pe flux: notificări, follow-up-uri, date între aplicații." },
-      { name: "Software la comandă", price: "de la 1.500 €", description: "Instrumente interne făcute pentru echipa ta." },
+      { name: "Software la comandă", price: "de la 650 €", description: "Instrumente interne făcute pentru echipa ta." },
       { name: "Mentenanță site", price: "de la 25 €/lună", description: "Actualizări, copii de siguranță, modificări mici și suport." },
       { name: "Suport pentru automatizări și software", price: "de la 40 €/lună", description: "Ca totul să funcționeze și să se îmbunătățească." },
       { name: "Modificări punctuale", price: "25 €/oră", description: "Fără abonament: plătești doar timpul lucrat." },
