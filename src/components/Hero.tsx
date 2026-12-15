@@ -43,7 +43,7 @@ export function Hero() {
               href={getWhatsAppUrl(t.whatsappMessage)}
               variant="secondary"
               external
-              onClick={() => trackEvent("whatsapp_click")}
+              onClick={() => trackEvent("whatsapp_click", { placement: "hero" })}
               className="min-h-13 px-6 text-base"
             >
               <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
