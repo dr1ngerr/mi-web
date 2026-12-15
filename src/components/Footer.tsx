@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { navServicePages, siteConfig } from "@/lib/content";
+import { trackEvent } from "@/lib/analytics";
 import { CookieSettingsButton } from "./CookieSettingsButton";
 import { useLanguage } from "./LanguageProvider";
 
@@ -54,6 +55,7 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-sm text-paper/55">{t.footer.basedIn}</p>
             <a
               href={`mailto:${siteConfig.email}`}
+              onClick={() => trackEvent("email_click", { placement: "footer" })}
               className="mt-1 inline-block text-sm text-paper/80 transition-colors hover:text-blush"
             >
               {siteConfig.email}
