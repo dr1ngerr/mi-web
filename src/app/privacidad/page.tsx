@@ -43,7 +43,10 @@ export default function PrivacidadPage() {
       <ul>
         <li>Vercel Inc. (alojamiento de la web y medición de visitas sin cookies).</li>
         <li>El proveedor de correo que entrega los mensajes del formulario.</li>
-        <li>Google (Tag Manager), solo si aceptas las cookies opcionales.</li>
+        <li>
+          Google Analytics 4, solo si aceptas las cookies opcionales. Recibe eventos de página y
+          conversión sin el nombre, el correo ni el contenido de los mensajes.
+        </li>
         <li>WhatsApp (Meta), solo si decides escribirme por ese canal.</li>
       </ul>
       <p>
