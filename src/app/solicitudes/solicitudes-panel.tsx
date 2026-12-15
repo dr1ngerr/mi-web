@@ -72,7 +72,7 @@ export function SolicitudesPanel() {
       const authError = fragment.get("error") || fragment.get("error_description");
 
       if (accessToken || authError) {
-        // Supabase devuelve el acceso en el fragmento, que no se envía al servidor.
+        // Supabase devuelve el acceso en el fragmento, que no se envÃ­a al servidor.
         // Se elimina enseguida del historial y se valida sin guardarlo en el navegador.
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         if (authError) setError("El enlace de acceso ha caducado o ya se ha utilizado.");
@@ -83,7 +83,7 @@ export function SolicitudesPanel() {
             credentials: "same-origin",
             body: JSON.stringify({ action: "verify-link", accessToken }),
           });
-          if (!verification.ok) throw new Error(await leerError(verification, "El enlace no es válido o ha caducado."));
+          if (!verification.ok) throw new Error(await leerError(verification, "El enlace no es vÃ¡lido o ha caducado."));
         }
       }
 
@@ -118,9 +118,9 @@ export function SolicitudesPanel() {
         credentials: "same-origin",
         body: JSON.stringify({ action: "request-link", email }),
       });
-      if (!response.ok) throw new Error(await leerError(response, "No se pudo enviar el código."));
+      if (!response.ok) throw new Error(await leerError(response, "No se pudo enviar el cÃ³digo."));
       setPantalla("link");
-      setMensaje("Si el correo está autorizado, recibirás un enlace. Ábrelo desde este móvil para entrar a la bandeja.");
+      setMensaje("Si el correo estÃ¡ autorizado, recibirÃ¡s un enlace. Ãbrelo desde este mÃ³vil para entrar a la bandeja.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "No se pudo enviar el enlace.");
     } finally {
@@ -186,14 +186,14 @@ export function SolicitudesPanel() {
 
         {pantalla === "checking" ? (
           <div className="rounded-3xl border border-line bg-card p-6 text-sm text-ink-mute shadow-sm">
-            Abriendo tu bandeja…
+            Abriendo tu bandejaâ€¦
           </div>
-        ) : pantalla === "email" || pantalla === "code" ? (
+        ) : pantalla === "email" || pantalla === "link" ? (
           <section className="mx-auto max-w-md rounded-3xl border border-line bg-card p-6 shadow-sm sm:p-8">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-wine">Solo para ti</p>
             <h1 className="font-display text-3xl tracking-tight sm:text-4xl">Tus solicitudes, a mano.</h1>
             <p className="mt-3 text-sm leading-6 text-ink-mute">
-              Entra con un código enviado a tu correo. Esta bandeja es privada.
+              Entra con un enlace enviado a tu correo. Esta bandeja es privada.
             </p>
 
             {pantalla === "email" ? (
@@ -214,19 +214,19 @@ export function SolicitudesPanel() {
                   disabled={cargando}
                   type="submit"
                 >
-                  {cargando ? "Enviando…" : "Enviarme un enlace"}
+                  {cargando ? "Enviandoâ€¦" : "Enviarme un enlace"}
                 </button>
               </form>
             ) : (
               <div className="mt-7 space-y-4">
-                <p className="text-sm leading-6 text-ink-soft">Revisa <strong>{email}</strong> y abre el enlace desde este mismo móvil. El acceso es de un solo uso.</p>
+                <p className="text-sm leading-6 text-ink-soft">Revisa <strong>{email}</strong> y abre el enlace desde este mismo mÃ³vil. El acceso es de un solo uso.</p>
                 <button
                   className="w-full rounded-2xl bg-wine px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-wine-dark disabled:cursor-wait disabled:opacity-60"
                   disabled={cargando}
                   onClick={() => void solicitarEnlace()}
                   type="button"
                 >
-                  {cargando ? "Enviando…" : "Reenviar enlace"}
+                  {cargando ? "Enviandoâ€¦" : "Reenviar enlace"}
                 </button>
                 <button
                   className="w-full py-2 text-sm font-medium text-ink-mute underline-offset-4 hover:underline"
@@ -248,7 +248,7 @@ export function SolicitudesPanel() {
                 <div>
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-wine">Panel privado</p>
                   <h1 className="font-display text-3xl tracking-tight sm:text-4xl">Solicitudes</h1>
-                  <p className="mt-2 text-sm text-ink-mute">Tu historial de contactos, también cómodo desde el móvil.</p>
+                  <p className="mt-2 text-sm text-ink-mute">Tu historial de contactos, tambiÃ©n cÃ³modo desde el mÃ³vil.</p>
                 </div>
                 <button
                   className="rounded-full border border-line px-4 py-2.5 text-sm font-medium text-ink-soft transition hover:bg-paper disabled:opacity-60"
@@ -262,7 +262,7 @@ export function SolicitudesPanel() {
                   }}
                   type="button"
                 >
-                  {cargando ? "Actualizando…" : "Actualizar"}
+                  {cargando ? "Actualizandoâ€¦" : "Actualizar"}
                 </button>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-3">
@@ -301,8 +301,8 @@ export function SolicitudesPanel() {
 
             {visibles.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-line bg-card px-6 py-12 text-center">
-                <p className="font-display text-2xl">{solicitudes.length ? "No hay solicitudes en este filtro" : "Todavía no hay solicitudes"}</p>
-                <p className="mt-2 text-sm text-ink-mute">Cuando alguien use el formulario, aparecerá aquí.</p>
+                <p className="font-display text-2xl">{solicitudes.length ? "No hay solicitudes en este filtro" : "TodavÃ­a no hay solicitudes"}</p>
+                <p className="mt-2 text-sm text-ink-mute">Cuando alguien use el formulario, aparecerÃ¡ aquÃ­.</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -335,7 +335,7 @@ export function SolicitudesPanel() {
                 ))}
               </div>
             )}
-            <p className="py-8 text-center text-xs text-ink-mute">Se muestran las 100 solicitudes más recientes.</p>
+            <p className="py-8 text-center text-xs text-ink-mute">Se muestran las 100 solicitudes mÃ¡s recientes.</p>
           </>
         )}
       </div>
