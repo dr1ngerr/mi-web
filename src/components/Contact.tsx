@@ -20,7 +20,7 @@ const needOptions: { key: NeedKey; Icon: typeof Globe }[] = [
   { key: "unsure", Icon: CircleQuestionMark },
 ];
 
-const emptyForm = { need: "" as NeedKey | "", site: "", name: "", email: "", message: "", website: "" };
+const emptyForm = { need: "" as NeedKey | "", name: "", email: "", message: "", website: "" };
 
 const inputClasses =
   "mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper/60 px-3.5 py-2.5 text-[0.95rem] text-ink transition-colors duration-200 placeholder:text-ink-mute/80 hover:border-ink/25 focus:border-wine focus:bg-card focus:outline-none focus:ring-4 focus:ring-wine/10";
@@ -33,6 +33,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>("idle");
   const lastPrefill = useRef("");
+  const submitting = useRef(false);
 
   // Precios u otras secciones pueden dejar elegida la necesidad y un mensaje inicial.
   useEffect(() => {
@@ -57,6 +58,8 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setStatus("loading");
 
     try {
@@ -69,16 +72,23 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
         }),
       });
 
-      if (!response.ok) {
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) {
         setStatus("error");
         return;
       }
 
       setStatus("success");
-      trackEvent("generate_lead");
       setForm(emptyForm);
+      try {
+        trackEvent("generate_lead");
+      } catch {
+        // La medición no debe alterar el resultado del envío.
+      }
     } catch {
       setStatus("error");
+    } finally {
+      submitting.current = false;
     }
   }
 
@@ -138,10 +148,10 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
               <p className="mt-5 max-w-xs font-display text-2xl font-medium text-ink">{t.contact.success}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-3">
               <fieldset>
                 <legend className={labelClasses}>{t.contact.needLabel}</legend>
-                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                <div className="mt-2 grid grid-cols-2 gap-2">
                   {needOptions.map(({ key, Icon }) => {
                     const active = form.need === key;
                     return (
@@ -151,7 +161,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
                         aria-pressed={active}
                         onClick={() => setForm({ ...form, need: active ? "" : key })}
                         className={cn(
-                          "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-all duration-200",
+                          "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-medium transition-all duration-200",
                           active
                             ? "border-wine bg-wine-soft text-wine shadow-[inset_0_0_0_1px_var(--color-wine)]"
                             : "border-line bg-paper/60 text-ink hover:border-ink/30 hover:bg-paper",
@@ -168,7 +178,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
                 </div>
               </fieldset>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-3">
                 <div>
                   <label htmlFor="name" className={labelClasses}>
                     {t.contact.name}
@@ -205,31 +215,13 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
               </div>
 
               <div>
-                <label htmlFor="site" className={labelClasses}>
-                  {t.contact.site}{" "}
-                  <span className="font-normal text-ink-mute">({t.contact.optional})</span>
-                </label>
-                <input
-                  id="site"
-                  type="text"
-                  inputMode="url"
-                  autoComplete="url"
-                  maxLength={200}
-                  value={form.site}
-                  onChange={(e) => setForm({ ...form, site: e.target.value })}
-                  className={inputClasses}
-                  placeholder={t.contact.sitePlaceholder}
-                />
-              </div>
-
-              <div>
                 <label htmlFor="message" className={labelClasses}>
                   {t.contact.message}
                 </label>
                 <textarea
                   id="message"
                   required
-                  rows={4}
+                  rows={3}
                   maxLength={5000}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -260,7 +252,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
                 </p>
               )}
 
-              <div className="space-y-3 pt-1">
+              <div className="space-y-2 pt-1">
                 <button
                   type="submit"
                   disabled={status === "loading"}

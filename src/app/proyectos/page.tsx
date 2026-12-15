@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Proyectos | Andrei Benedec",
   description:
-    "Caso real: software de gestión de personal en producción, con 191 personas, turnos, fichajes y varios centros.",
+    "Caso real: software de gestión de personal en producción, con 200 personas, turnos, fichajes y varios centros.",
   path: "/proyectos",
 });
 

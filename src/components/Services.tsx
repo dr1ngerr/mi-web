@@ -20,12 +20,12 @@ export function Services() {
           subtitle={t.services.subtitle}
         />
 
-        <ol className="mt-10 grid gap-4 lg:grid-cols-3">
+        <ol className="mt-10 grid gap-4 lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-y-0">
           {serviceOrder.map((key, index) => {
             const item = t.services.items[key];
 
             return (
-              <li key={key} className="flex h-full flex-col rounded-3xl border border-line bg-card p-6">
+              <li key={key} className="flex h-full flex-col rounded-3xl border border-line bg-card p-6 lg:row-span-5 lg:grid lg:grid-rows-subgrid">
                 <span className="font-display text-4xl leading-none font-light text-wine/40">
                   {String(index + 1).padStart(2, "0")}
                 </span>

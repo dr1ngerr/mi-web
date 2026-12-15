@@ -36,7 +36,7 @@ async function sendWithSmtp(options: {
     },
   });
 
-  await transporter.sendMail({
+  const result = await transporter.sendMail({
     from: `"Web Andrei Benedec" <${options.smtpUser}>`,
     to: options.contactTo,
     replyTo: options.email,
@@ -49,6 +49,9 @@ async function sendWithSmtp(options: {
       <p>${escapeHtml(options.message).replace(/\n/g, "<br>")}</p>
     `,
   });
+  if (result.accepted.length === 0 || result.rejected.length > 0) {
+    throw new Error("El servidor de correo no aceptó el destinatario.");
+  }
 }
 
 async function sendWithFormSubmit(options: {
@@ -65,6 +68,7 @@ async function sendWithFormSubmit(options: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
+      signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
         name: options.name,
         email: options.email,
@@ -82,7 +86,7 @@ async function sendWithFormSubmit(options: {
     message?: string;
   } | null;
 
-  if (!response.ok) {
+  if (!response.ok || (data?.success !== true && data?.success !== "true")) {
     const msg = data?.message?.toLowerCase() ?? "";
     if (msg.includes("activate") || msg.includes("confirm")) {
       throw new Error(
@@ -95,7 +99,11 @@ async function sendWithFormSubmit(options: {
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as ContactBody;
+    const body = (await request.json()) as ContactBody | null;
+    if (!body || typeof body !== "object" || Array.isArray(body) ||
+        Object.values(body).some(value => value != null && typeof value !== "string")) {
+      return NextResponse.json({ error: "Datos no válidos." }, { status: 400 });
+    }
 
     // Campo trampa: solo lo rellenan los bots. Fingimos éxito para no darles pistas.
     if (body.website) {

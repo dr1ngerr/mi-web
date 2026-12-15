@@ -42,8 +42,8 @@ export function isProjectSlug(value: string): value is ProjectSlug {
 export const projectsEs: ProjectsDictionary = {
   "gestion-personal": {
     stats: [
-      { value: "191", label: "personas en el sistema" },
-      { value: "9", label: "módulos operativos" },
+      { value: "200", label: "personas en el sistema" },
+      { value: "18", label: "centros de trabajo aproximadamente" },
       { value: "3", label: "roles con permisos propios" },
     ],
     title: "Gestión de Personal",
@@ -91,7 +91,7 @@ export const projectsEs: ProjectsDictionary = {
         alt: "Listado de personas y fichas de empleado",
         title: "Personas / empleados",
         explanation:
-          "191 personas gestionadas desde la misma herramienta. Alta, datos y vínculo con centro y rol — sin Excel paralelo.",
+          "200 personas gestionadas desde la misma herramienta. Alta, datos y vínculo con centro y rol — sin Excel paralelo.",
       },
       {
         alt: "Pantalla de turnos y horarios",
@@ -132,8 +132,8 @@ export const projectsEs: ProjectsDictionary = {
 export const projectsEn: ProjectsDictionary = {
   "gestion-personal": {
     stats: [
-      { value: "191", label: "people in the system" },
-      { value: "9", label: "operational modules" },
+      { value: "200", label: "people in the system" },
+      { value: "18", label: "work sites approximately" },
       { value: "3", label: "roles with their own permissions" },
     ],
     title: "Workforce management",
@@ -222,8 +222,8 @@ export const projectsEn: ProjectsDictionary = {
 export const projectsRo: ProjectsDictionary = {
   "gestion-personal": {
     stats: [
-      { value: "191", label: "persoane în sistem" },
-      { value: "9", label: "module operaționale" },
+      { value: "200", label: "persoane în sistem" },
+      { value: "18", label: "centre de lucru aproximativ" },
       { value: "3", label: "roluri cu permisiuni proprii" },
     ],
     title: "Gestionarea personalului",

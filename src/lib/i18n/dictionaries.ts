@@ -37,7 +37,6 @@ export type Dictionary = {
     cardLabel: string;
     cardCta: string;
     ticker: string[];
-    sampleLabel: string,
     scrollHint: string;
   };
   services: {
@@ -215,10 +214,9 @@ const es: Dictionary = {
     primaryCta: "Pide tu auditoría gratis",
     secondaryCta: "Escríbeme por WhatsApp",
     trust: ["Landing desde 300 €", "Precio y plazos por escrito", "Sin agencia ni comerciales"],
-    cardValue: "191 personas",
-    cardLabel: "gestionadas en el sistema que desarrollé, en producción",
+    cardValue: "Caso real",
+    cardLabel: "Desarrollé un sistema que usan a diario 200 personas en unos 18 centros. Ver el proyecto",
     cardCta: "Ver el caso",
-    sampleLabel: "Ejemplo de web para un negocio local",
     scrollHint: "Descubre más",
     ticker: [
       "Presencia online",
@@ -276,7 +274,7 @@ const es: Dictionary = {
     eyebrow: "Caso real · Software interno",
     title: "De hojas y chats a un sistema que se usa cada día",
     subtitle:
-      "Una empresa con varios centros gestionaba turnos, fichajes y vacaciones entre hojas y mensajes. Diseñé y construí la aplicación que hoy lo centraliza.",
+      "Diseñé y desarrollé un sistema de gestión de personal que hoy utilizan a diario 200 personas en unos 18 centros de trabajo. Centraliza turnos, fichajes y vacaciones.",
     beforeLabel: "Antes",
     before: "Turnos, fichajes y solicitudes repartidos entre hojas, memoria y mensajes sueltos.",
     afterLabel: "Después",
@@ -709,10 +707,9 @@ const en: Dictionary = {
     primaryCta: "Get your free audit",
     secondaryCta: "Message me on WhatsApp",
     trust: ["Landing pages from €300", "Fixed price and timeline in writing", "No agency, no salespeople"],
-    cardValue: "191 people",
-    cardLabel: "managed in the system I built, in production",
+    cardValue: "Case study",
+    cardLabel: "I built a system used daily by 200 people across around 18 sites. View the project",
     cardCta: "See the case",
-    sampleLabel: "Example website for a local business",
     scrollHint: "Discover more",
     ticker: [
       "Online presence",
@@ -770,7 +767,7 @@ const en: Dictionary = {
     eyebrow: "Real case · Internal software",
     title: "From spreadsheets and chats to a system used every day",
     subtitle:
-      "A company with several work centres managed shifts, clock-ins and holidays across spreadsheets and messages. I designed and built the application that now centralises it.",
+      "I designed and built a workforce management system used daily by 200 people across around 18 sites. It brings shifts, clock-ins and holidays together.",
     beforeLabel: "Before",
     before: "Shifts, clock-ins and requests scattered across spreadsheets, memory and loose messages.",
     afterLabel: "After",
@@ -1190,10 +1187,9 @@ const ro: Dictionary = {
     primaryCta: "Cere auditul gratuit",
     secondaryCta: "Scrie-mi pe WhatsApp",
     trust: ["Landing page de la 300 €", "Preț și termene în scris", "Fără agenție, fără agenți de vânzări"],
-    cardValue: "191 de persoane",
-    cardLabel: "gestionate în sistemul pe care l-am dezvoltat, în producție",
+    cardValue: "Proiect real",
+    cardLabel: "Am dezvoltat un sistem folosit zilnic de 200 de persoane în aproximativ 18 centre. Vezi proiectul",
     cardCta: "Vezi cazul",
-    sampleLabel: "Exemplu de site pentru o afacere locală",
     scrollHint: "Descoperă mai mult",
     ticker: [
       "Prezență online",
@@ -1251,7 +1247,7 @@ const ro: Dictionary = {
     eyebrow: "Caz real · Software intern",
     title: "De la tabele și chaturi la un sistem folosit zilnic",
     subtitle:
-      "O firmă cu mai multe centre gestiona ture, pontaje și concedii între tabele și mesaje. Am proiectat și construit aplicația care centralizează acum totul.",
+      "Am proiectat și dezvoltat un sistem de gestionare a personalului folosit zilnic de 200 de persoane în aproximativ 18 centre. Centralizează turele, pontajele și concediile.",
     beforeLabel: "Înainte",
     before: "Ture, pontaje și cereri împrăștiate între tabele, memorie și mesaje.",
     afterLabel: "După",

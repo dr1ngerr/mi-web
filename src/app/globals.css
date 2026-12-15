@@ -140,3 +140,48 @@ code {
 .animate-fade-in {
   animation: fade-in 0.2s ease-out;
 }
+
+/* Scale the complete demonstration to fit the visible screen. */
+.flow-dialog {
+  zoom: min(1, calc((100dvh - 32px) / 760px), calc((100vw - 24px) / 380px));
+}
+
+.flow-dialog .flow-stage {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .flow-dialog .flow-content { padding: 18px; }
+  .flow-dialog .flow-steps { margin-top: 16px; }
+  .flow-dialog .flow-stage { padding: 14px; }
+  .flow-dialog .flow-stage > div > div { gap: 12px; }
+  .flow-dialog .flow-stage h3 { font-size: 1.25rem; }
+  .flow-dialog .flow-stage p { margin-top: 4px; line-height: 1.35; }
+  .flow-dialog .flow-stage .demo-scene > div:not(:first-child) { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-transition { animation: flow-forward 600ms cubic-bezier(.22,1,.36,1) both; }
+  .flow-transition--backward { animation-name: flow-backward; }
+  @keyframes flow-forward {
+    from { opacity: 0; transform: translateX(28px); filter: blur(4px); }
+    to { opacity: 1; transform: translateX(0); filter: blur(0); }
+  }
+  @keyframes flow-backward {
+    from { opacity: 0; transform: translateX(-28px); filter: blur(4px); }
+    to { opacity: 1; transform: translateX(0); filter: blur(0); }
+  }
+  .demo-scene { animation: demo-arrive 650ms cubic-bezier(.2,.8,.2,1) both; }
+  .demo-node { animation: demo-arrive 550ms ease-out both; }
+  .demo-node:nth-child(3) { animation-delay: 450ms; }
+  .demo-node:nth-child(5) { animation-delay: 900ms; }
+  .demo-send { animation: demo-highlight 1.4s ease-in-out 1s both; }
+  @keyframes demo-arrive {
+    from { opacity: 0; transform: translateY(14px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes demo-highlight {
+    50% { box-shadow: 0 0 0 6px rgb(140 29 47 / .2); transform: scale(.98); }
+  }
+}
+

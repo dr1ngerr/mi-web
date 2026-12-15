@@ -103,7 +103,7 @@ export function SeoLandingPage({ page }: { page: SeoLanding }) {
                 href="/proyectos/gestion-personal"
                 className="font-medium text-wine underline-offset-2 hover:underline"
               >
-                un sistema de personal en producción con 191 personas
+                un sistema de personal en producción con 200 personas
               </Link>
               .
             </p>

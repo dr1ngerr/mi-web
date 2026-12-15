@@ -118,7 +118,7 @@ export const trustContent = {
   items: [
     { label: "Titulación oficial DAM" },
     { label: "Software en producción" },
-    { label: "191 personas en un sistema que desarrollé" },
+    { label: "200 personas en un sistema que desarrollé" },
     { label: "Procesos de empresa desde dentro" },
     { label: "Trato directo, sin intermediarios" },
     { label: "Precio y plazos antes de empezar" },
