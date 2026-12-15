@@ -34,6 +34,32 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const lastPrefill = useRef("");
   const submitting = useRef(false);
+  const formStarted = useRef(false);
+  const contactSection = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = contactSection.current;
+    if (!section || typeof IntersectionObserver === "undefined") return;
+
+    let tracked = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !tracked) {
+          tracked = trackEvent("contact_view", { form_location: "contact_section" });
+          if (tracked) observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  function trackFormStart() {
+    if (formStarted.current) return;
+    formStarted.current = trackEvent("contact_form_start", { form_location: "contact_section" });
+  }
 
   // Precios u otras secciones pueden dejar elegida la necesidad y un mensaje inicial.
   useEffect(() => {
@@ -81,7 +107,11 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
       setStatus("success");
       setForm(emptyForm);
       try {
-        trackEvent("generate_lead");
+        trackEvent("generate_lead", {
+          method: "form",
+          service_type: form.need || "unspecified",
+          form_location: "contact_section",
+        });
       } catch {
         // La medición no debe alterar el resultado del envío.
       }
@@ -93,7 +123,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
   }
 
   return (
-    <section id="contacto" className="bg-ink py-14 pb-24 text-paper sm:py-20">
+    <section ref={contactSection} id="contacto" className="bg-ink py-14 pb-24 text-paper sm:py-20">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-8">
         <div className="lg:pt-2">
           <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-blush uppercase">
@@ -122,7 +152,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
             <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <a
                 href={getWhatsAppUrl(t.whatsappMessage)}
-                onClick={() => trackEvent("whatsapp_click")}
+                onClick={() => trackEvent("whatsapp_click", { placement: "contact_section" })}
                 className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/20 px-4 text-sm font-semibold text-paper transition-colors duration-200 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
               >
                 <WhatsAppIcon className="h-[1.1rem] w-[1.1rem] text-[#25D366] transition-colors group-hover:text-white" />
@@ -130,6 +160,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
+                onClick={() => trackEvent("email_click", { placement: "contact_section" })}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/20 px-4 text-sm font-semibold text-paper transition-colors duration-200 hover:border-paper hover:bg-paper hover:text-ink"
               >
                 <Mail className="h-4 w-4" aria-hidden />
@@ -148,7 +179,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
               <p className="mt-5 max-w-xs font-display text-2xl font-medium text-ink">{t.contact.success}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-3">
+            <form onSubmit={handleSubmit} onFocusCapture={trackFormStart} className="space-y-3">
               <fieldset>
                 <legend className={labelClasses}>{t.contact.needLabel}</legend>
                 <div className="mt-2 grid grid-cols-2 gap-2">
