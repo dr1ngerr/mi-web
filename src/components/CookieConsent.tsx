@@ -6,7 +6,7 @@ import Script from "next/script";
 import { getConsent, saveConsent, subscribeConsent, type Consent } from "@/lib/consent";
 import { useLanguage } from "./LanguageProvider";
 
-const GA_MEASUREMENT_ID = "G-VN2L0LWEF5";
+const GA_MEASUREMENT_ID = "G-6271J0XRJ0";
 
 export function CookieConsent() {
   const { t } = useLanguage();
