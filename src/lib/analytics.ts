@@ -2,7 +2,9 @@ import { getConsent } from "./consent";
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    pendingAnalyticsEvents?: { event: string; params: Record<string, unknown> }[];
   }
 }
 
@@ -15,18 +17,25 @@ type AnalyticsEvent =
 
 type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
-/** Envía eventos a Tag Manager solo después del consentimiento de medición. */
+/** Envía eventos a Google Analytics solo después del consentimiento de medición. */
 export function trackEvent(event: AnalyticsEvent, params: AnalyticsParams = {}): boolean {
   if (typeof window === "undefined" || getConsent() !== "accepted") return false;
 
   window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push({
-    event,
+  const payload = {
     page_path: window.location.pathname,
     page_location: window.location.href,
     page_title: document.title,
     language: document.documentElement.lang || "es",
     ...params,
-  });
+  };
+  window.dataLayer.push({ event, ...payload });
+
+  if (window.gtag) {
+    window.gtag("event", event, payload);
+  } else {
+    window.pendingAnalyticsEvents = window.pendingAnalyticsEvents ?? [];
+    window.pendingAnalyticsEvents.push({ event, params: payload });
+  }
   return true;
 }
