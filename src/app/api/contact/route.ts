@@ -14,6 +14,35 @@ type ContactBody = {
 
 const DEFAULT_CONTACT_TO = "contacto@andreibenedec.com";
 
+async function saveContact(options: {
+  name: string;
+  email: string;
+  need: string;
+  message: string;
+}) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error("Supabase no está configurado.");
+
+  const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/solicitudes`, {
+    method: "POST",
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    },
+    body: JSON.stringify({
+      nombre: options.name,
+      email: options.email,
+      servicio: options.need || null,
+      mensaje: options.message,
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`Supabase rechazó el registro (HTTP ${response.status}).`);
+}
+
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
@@ -139,12 +168,28 @@ export async function POST(request: Request) {
     const smtpPass = process.env.SMTP_PASS;
     const contactTo = process.env.CONTACT_TO ?? smtpUser ?? DEFAULT_CONTACT_TO;
 
-    if (smtpPass) {
-      await sendWithSmtp({ smtpUser, smtpPass, contactTo, name, email, message });
-    } else {
-      await sendWithFormSubmit({ contactTo, name, email, message });
+    // El historial central es el registro principal: no confirmar al cliente
+    // ni enviar un aviso si antes no quedó guardada la solicitud.
+    try {
+      await saveContact({ name, email, need, message });
+    } catch (error) {
+      console.error("No se pudo registrar la solicitud:", error);
+      return NextResponse.json(
+        { error: "No se pudo registrar tu solicitud. Inténtalo de nuevo en unos minutos." },
+        { status: 503 },
+      );
     }
 
+    try {
+      if (smtpPass) {
+        await sendWithSmtp({ smtpUser, smtpPass, contactTo, name, email, message });
+      } else {
+        await sendWithFormSubmit({ contactTo, name, email, message });
+      }
+    } catch (error) {
+      // La solicitud ya está guardada y se puede recuperar desde Supabase.
+      console.error("La solicitud quedó guardada, pero falló el aviso por correo:", error);
+    }
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Error enviando formulario de contacto:", error);
