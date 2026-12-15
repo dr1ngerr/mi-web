@@ -30,8 +30,9 @@ export default function CookiesPage() {
           cookies.
         </li>
         <li>
-          <strong>Google Tag Manager (opcional):</strong> se carga solo si aceptas y puede activar
-          herramientas de medición de Google, que usan sus propias cookies.
+          <strong>Google Analytics 4 (opcional):</strong> mide visitas y acciones de contacto para
+          entender qué canales y servicios generan solicitudes. Solo se activa si aceptas la
+          medición y usa cookies propias de Google.
         </li>
       </ul>
 
