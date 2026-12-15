@@ -134,7 +134,7 @@ export function Navbar() {
           <span aria-hidden className="hidden h-6 w-px bg-line md:block" />
           <a
             href={whatsappUrl}
-            onClick={() => trackEvent("whatsapp_click")}
+            onClick={() => trackEvent("whatsapp_click", { placement: "navigation" })}
             className="group hidden h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-paper shadow-sm transition-all duration-200 hover:-translate-y-px hover:bg-[#25D366] hover:text-white hover:shadow-[0_10px_20px_-10px_rgb(37_211_102/0.7)] md:inline-flex"
           >
             <WhatsAppIcon className="h-[1.1rem] w-[1.1rem] text-[#25D366] transition-colors duration-200 group-hover:text-white" />
@@ -174,7 +174,7 @@ export function Navbar() {
           <a
             href={whatsappUrl}
             onClick={() => {
-              trackEvent("whatsapp_click");
+              trackEvent("whatsapp_click", { placement: "mobile_menu" });
               setOpen(false);
             }}
             className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-base font-semibold text-white"
