@@ -102,8 +102,16 @@ function clearSessionCookie(response: NextResponse) {
   });
 }
 
-async function postSupabaseAuth(config: AdminConfig, endpoint: "otp" | "verify", body: object) {
-  return fetch(`${config.url}/auth/v1/${endpoint}`, {
+async function postSupabaseAuth(
+  config: AdminConfig,
+  endpoint: "otp" | "verify",
+  body: object,
+  redirectTo?: string,
+) {
+  const url = new URL(`${config.url}/auth/v1/${endpoint}`);
+  if (redirectTo) url.searchParams.set("redirect_to", redirectTo);
+
+  return fetch(url, {
     method: "POST",
     headers: {
       apikey: config.serviceKey,
@@ -168,8 +176,7 @@ export async function POST(request: Request) {
       const response = await postSupabaseAuth(config, "otp", {
         email,
         create_user: true,
-        email_redirect_to: "https://www.andreibenedec.com/solicitudes",
-      });
+      }, "https://www.andreibenedec.com/solicitudes");
       if (!response.ok) return json({ error: "No se pudo enviar el código. Inténtalo más tarde." }, 502);
       return json({ ok: true });
     } catch {
