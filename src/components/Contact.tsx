@@ -116,6 +116,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
         // La medición no debe alterar el resultado del envío.
       }
     } catch {
+      window.dispatchEvent(new Event("contact-network-error"));
       setStatus("error");
     } finally {
       submitting.current = false;

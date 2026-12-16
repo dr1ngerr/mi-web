@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { reportIncident } from "../../../../lib/monitor";
 
 export const runtime = "nodejs";
 
@@ -20,6 +21,7 @@ type AdminConfig = {
 };
 
 function json(data: unknown, status = 200) {
+  if (status >= 500) reportIncident("panel", status);
   return NextResponse.json(data, {
     status,
     headers: { "Cache-Control": "no-store, max-age=0" },
@@ -202,6 +204,7 @@ export async function POST(request: Request) {
         user?: { email?: string };
         email?: string;
       } | null;
+      if (response.status >= 500) return json({ error: "No se pudo verificar el enlace." }, 502);
       const verifiedEmail = result?.user?.email ?? result?.email;
 
       if (!response.ok || verifiedEmail?.trim().toLowerCase() !== config.email) {

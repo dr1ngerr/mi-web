@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { reportIncident } from "../../../lib/monitor";
 
 export const runtime = "nodejs";
 
@@ -128,7 +129,7 @@ async function sendWithFormSubmit(options: {
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as ContactBody | null;
+    const body = (await request.json().catch(() => null)) as ContactBody | null;
     if (!body || typeof body !== "object" || Array.isArray(body) ||
         Object.values(body).some(value => value != null && typeof value !== "string")) {
       return NextResponse.json({ error: "Datos no válidos." }, { status: 400 });
@@ -173,7 +174,7 @@ export async function POST(request: Request) {
     try {
       await saveContact({ name, email, need, message });
     } catch (error) {
-      console.error("No se pudo registrar la solicitud:", error);
+      reportIncident("storage", 503, error);
       return NextResponse.json(
         { error: "No se pudo registrar tu solicitud. Inténtalo de nuevo en unos minutos." },
         { status: 503 },
@@ -188,11 +189,11 @@ export async function POST(request: Request) {
       }
     } catch (error) {
       // La solicitud ya está guardada y se puede recuperar desde Supabase.
-      console.error("La solicitud quedó guardada, pero falló el aviso por correo:", error);
+      reportIncident("notification", 200, error);
     }
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("Error enviando formulario de contacto:", error);
+    reportIncident("contact", 500, error);
     return NextResponse.json({ error: "No se pudo enviar el mensaje." }, { status: 500 });
   }
 }
