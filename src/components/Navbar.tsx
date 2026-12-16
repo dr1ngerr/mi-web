@@ -33,19 +33,32 @@ export function Navbar() {
   }, [open]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const next = window.scrollY > 12;
+        setScrolled((current) => (current === next ? current : next));
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Marca en el menú el apartado que se está viendo
   useEffect(() => {
+    const path = window.location.pathname.replace(/\/$/, "") || "/";
+    if (path !== "/" && path !== "/en" && path !== "/ro") return;
+
     const ids = ["servicios", "caso", "precios", "sobre-mi", "faq", "contacto"];
     const visible = new Map<string, boolean>();
     let observer: IntersectionObserver | undefined;
 
-    // Las secciones se cargan en diferido: esperamos a que existan
     const start = () => {
       const sections = ids
         .map((id) => document.getElementById(id))
@@ -55,7 +68,8 @@ export function Navbar() {
       observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
-          setActiveId(ids.find((id) => visible.get(id)) ?? "");
+          const next = ids.find((id) => visible.get(id)) ?? "";
+          setActiveId((current) => (current === next ? current : next));
         },
         { rootMargin: "-45% 0px -50% 0px" },
       );
@@ -64,11 +78,15 @@ export function Navbar() {
     };
 
     if (start()) return () => observer?.disconnect();
-    const timer = window.setInterval(() => {
-      if (start()) window.clearInterval(timer);
-    }, 400);
+
+    const main = document.querySelector("main");
+    if (!main) return;
+    const mutations = new MutationObserver(() => {
+      if (start()) mutations.disconnect();
+    });
+    mutations.observe(main, { childList: true });
     return () => {
-      window.clearInterval(timer);
+      mutations.disconnect();
       observer?.disconnect();
     };
   }, []);

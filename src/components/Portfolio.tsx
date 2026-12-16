@@ -168,18 +168,35 @@ function Lightbox({
 function ReviewLine({ reviews, label }: { reviews: string[]; label: string }) {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
+  const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (reviews.length < 2) return;
+    const line = lineRef.current;
+    if (reviews.length < 2 || !line) return;
     let swap: number | undefined;
-    const timer = window.setInterval(() => {
-      setVisible(false);
-      swap = window.setTimeout(() => {
-        setIndex((i) => (i + 1) % reviews.length);
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        window.clearInterval(timer);
+        window.clearTimeout(swap);
+        timer = undefined;
+        swap = undefined;
         setVisible(true);
-      }, 400);
-    }, 6000);
+        return;
+      }
+
+      if (timer !== undefined) return;
+      timer = window.setInterval(() => {
+        setVisible(false);
+        swap = window.setTimeout(() => {
+          setIndex((i) => (i + 1) % reviews.length);
+          setVisible(true);
+        }, 400);
+      }, 6000);
+    });
+    observer.observe(line);
     return () => {
+      observer.disconnect();
       window.clearInterval(timer);
       window.clearTimeout(swap);
     };
@@ -188,7 +205,7 @@ function ReviewLine({ reviews, label }: { reviews: string[]; label: string }) {
   if (reviews.length === 0) return null;
 
   return (
-    <div className="mt-4 flex items-start gap-2.5 px-1">
+    <div ref={lineRef} className="mt-4 flex items-start gap-2.5 px-1">
       <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blush/70" />
       <div className={cn("transition-opacity duration-400", visible ? "opacity-100" : "opacity-0")}>
         <p className="text-sm leading-snug text-paper/70">

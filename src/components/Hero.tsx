@@ -129,11 +129,25 @@ function Ticker({ items }: { items: string[] }) {
       frame = requestAnimationFrame(tick);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    frame = requestAnimationFrame(tick);
-    return () => {
+    const start = () => {
+      if (frame) return;
+      lastY = window.scrollY;
+      window.addEventListener("scroll", onScroll, { passive: true });
+      frame = requestAnimationFrame(tick);
+    };
+    const stop = () => {
       window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) start();
+      else stop();
+    });
+    visibility.observe(track);
+    return () => {
+      stop();
+      visibility.disconnect();
     };
   }, []);
 
