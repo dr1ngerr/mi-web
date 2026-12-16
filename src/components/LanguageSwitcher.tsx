@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
-import { localeOptions } from "@/lib/i18n/config";
+import { localeOptions, localizedPath } from "@/lib/i18n/config";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import { cn } from "@/lib/utils";
 
@@ -46,6 +47,7 @@ const flags: Record<Locale, (props: { className?: string }) => ReactNode> = {
 
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { locale, setLocale, t } = useLanguage();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
@@ -111,6 +113,10 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
                   type="button"
                   onClick={() => {
                     setLocale(option.code);
+                    const targetPath = localizedPath(window.location.pathname, option.code);
+                    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+                    document.cookie = `NEXT_LOCALE=${option.code}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+                    router.push(`${targetPath}${window.location.search}${window.location.hash}`);
                     setOpen(false);
                   }}
                   className={cn(

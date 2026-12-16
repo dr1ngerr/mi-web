@@ -1,6 +1,7 @@
 export type Locale = "es" | "en" | "ro";
 
 export const DEFAULT_LOCALE: Locale = "es";
+export const SUPPORTED_LOCALES: Locale[] = ["es", "en", "ro"];
 
 export const localeOptions: { code: Locale; label: string }[] = [
   { code: "es", label: "Español" },
@@ -10,4 +11,31 @@ export const localeOptions: { code: Locale; label: string }[] = [
 
 export function isLocale(value: string | null | undefined): value is Locale {
   return value === "es" || value === "en" || value === "ro";
+}
+
+export function localeFromPath(pathname: string): Locale | undefined {
+  const firstSegment = pathname.split("/").filter(Boolean)[0];
+  return isLocale(firstSegment) ? firstSegment : undefined;
+}
+
+export function pathWithoutLocale(pathname: string): string {
+  const locale = localeFromPath(pathname);
+  if (!locale) return pathname.startsWith("/") ? pathname : `/${pathname}`;
+
+  const path = pathname.slice(locale.length + 1).replace(/^\/+/, "");
+  return path ? `/${path}` : "/";
+}
+
+/** Spanish keeps the existing URLs; English and Romanian get a locale prefix. */
+export function localizedPath(pathname: string, locale: Locale): string {
+  const path = pathWithoutLocale(pathname);
+  return locale === DEFAULT_LOCALE ? path : path === "/" ? `/${locale}` : `/${locale}${path}`;
+}
+
+export function languageAlternates(pathname: string): Record<Locale, string> {
+  return {
+    es: localizedPath(pathname, "es"),
+    en: localizedPath(pathname, "en"),
+    ro: localizedPath(pathname, "ro"),
+  };
 }
