@@ -1,3 +1,4 @@
+import { siteUrl } from "@/content/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../fonts.css";
@@ -13,7 +14,7 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-const siteUrl = "https://www.andreibenedec.com";
+
 const siteCopy: Record<Locale, { title: string; description: string; openGraphLocale: string }> = {
   es: {
     title: "Andrei Benedec | Desarrollo web y automatización con IA para empresas",
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: copy.openGraphLocale,
-      url: locale === "es" ? siteUrl : `${siteUrl}/${locale}`,
+      url: `${siteUrl}/${locale}`,
       siteName: "Andrei Benedec",
       title: copy.title,
       description: copy.description,

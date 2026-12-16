@@ -1,9 +1,10 @@
+import { siteUrl } from "@/content/site";
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/caseStudies";
 import { localLandings, servicePages } from "@/lib/content";
 import { languageAlternates, localizedPath, SUPPORTED_LOCALES, type Locale } from "@/lib/i18n/config";
 
-const baseUrl = "https://www.andreibenedec.com";
+
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -20,13 +21,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.flatMap((route) => {
     const languages = languageAlternates(route.path);
     return SUPPORTED_LOCALES.map((locale: Locale) => ({
-      url: `${baseUrl}${localizedPath(route.path, locale)}`,
+      url: `${siteUrl}${localizedPath(route.path, locale)}`,
       lastModified: now,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
       alternates: {
         languages: Object.fromEntries(
-          Object.entries(languages).map(([language, path]) => [language, `${baseUrl}${path}`]),
+          Object.entries(languages).map(([language, path]) => [language, `${siteUrl}${path}`]),
         ),
       },
     }));

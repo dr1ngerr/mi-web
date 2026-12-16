@@ -10,42 +10,9 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 import { PageJsonLd } from "./JsonLd";
 import { landingGraph } from "@/lib/structuredData";
 
-const relatedProjectsByService: Record<string, { href: string; label: string }[]> = {
-  "desarrollo-web": [
-    { href: "/landing-page-para-empresas", label: "Landing page para conseguir clientes" },
-  ],
-  automatizacion: [
-    { href: "/automatizacion-whatsapp-empresas", label: "Automatización con WhatsApp" },
-  ],
-  "desarrollo-software": [
-    { href: "/proyectos/gestion-personal", label: "Caso: gestión de personal en producción" },
-  ],
-  "desarrollo-web-la-rioja": [
-    { href: "/desarrollo-web", label: "Servicio: desarrollo web" },
-    { href: "/desarrollo-web-logrono", label: "También: desarrollo web en Logroño" },
-  ],
-  "automatizacion-empresas-la-rioja": [
-    { href: "/automatizacion", label: "Servicio: automatización con IA" },
-  ],
-  "desarrollo-software-la-rioja": [
-    { href: "/desarrollo-software", label: "Servicio: desarrollo de software" },
-    { href: "/proyectos/gestion-personal", label: "Caso: software interno" },
-  ],
-  "landing-page-para-empresas": [
-    { href: "/desarrollo-web", label: "Servicio: desarrollo web" },
-  ],
-  "automatizacion-whatsapp-empresas": [
-    { href: "/automatizacion", label: "Servicio: automatización con IA" },
-  ],
-  "desarrollo-web-logrono": [
-    { href: "/desarrollo-web", label: "Servicio: desarrollo web" },
-    { href: "/desarrollo-web-la-rioja", label: "También: desarrollo web en La Rioja" },
-  ],
-};
-
 export function SeoLandingPage({ page }: { page: SeoLanding }) {
   const relatedServices = navServicePages.filter((item) => item.slug !== page.slug).slice(0, 3);
-  const relatedProjects = relatedProjectsByService[page.slug] ?? [];
+  const relatedProjects = page.relatedLinks ?? [];
 
   return (
     <>

@@ -1,6 +1,7 @@
+import { siteUrl } from "@/content/site";
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://www.andreibenedec.com";
+
 
 /**
  * Buscadores y asistentes de IA que pueden leer la web.

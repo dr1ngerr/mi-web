@@ -26,7 +26,7 @@ const linkClasses = "text-sm text-paper/60 transition-colors hover:text-blush";
 const legalLinkClasses = "text-xs text-paper/45 transition-colors hover:text-blush";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   // Todo se explica en la portada: el pie solo lleva a sus apartados
   const pageSections = [
@@ -90,10 +90,10 @@ export function Footer() {
               {navServicePages.map((page) => (
                 <li key={page.slug}>
                   <Link
-                    href={`/${page.slug}`}
+                    href={`/${locale}/${page.slug}`}
                     className="text-sm text-paper/60 transition-colors hover:text-paper"
                   >
-                    {page.title}
+                    {locale === "es" ? page.title : page.localized[locale].title}
                   </Link>
                 </li>
               ))}

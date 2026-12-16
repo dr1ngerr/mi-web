@@ -1,3 +1,4 @@
+import { siteUrl } from "@/content/site";
 /**
  * Datos estructurados (schema.org) para buscadores y asistentes de IA.
  * Todo sale de los mismos textos y precios que muestra la web, para que nunca se contradigan.
@@ -5,7 +6,7 @@
 import { siteConfig, servicePages, localLandings, type SeoLanding } from "@/lib/content";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 
-export const siteUrl = "https://www.andreibenedec.com";
+export { siteUrl };
 
 const es = dictionaries.es;
 

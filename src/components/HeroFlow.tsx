@@ -2,23 +2,7 @@ import { Globe, PanelsTopLeft, Workflow } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { FlowDemo } from "./FlowDemo";
 
-const copy = {
-  es: [
-    ["Página web", "Un cliente pide presupuesto"],
-    ["Automatización", "Las tareas se hacen automáticamente"],
-    ["Software de gestión", "Tu equipo ve la solicitud en su panel"],
-  ],
-  en: [
-    ["Website", "A customer requests a quote"],
-    ["Automation", "Routine tasks happen automatically"],
-    ["Business software", "Your team sees the request in its dashboard"],
-  ],
-  ro: [
-    ["Site web", "Un client cere o ofertă"],
-    ["Automatizare", "Sarcinile se desfășoară automat"],
-    ["Software de gestiune", "Echipa vede cererea în panoul de lucru"],
-  ],
-};
+import { heroFlow as copy } from "@/content/heroFlow";
 
 const icons = [Globe, Workflow, PanelsTopLeft];
 const positions = ["self-start", "self-end", "self-start"];
