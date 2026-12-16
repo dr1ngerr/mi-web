@@ -4,6 +4,7 @@
  */
 
 import { caseStudies } from "./caseStudies";
+import { getPriceLabel } from "./pricing";
 
 export type { CaseStudy, CaseStudyScreenshot } from "./caseStudies";
 export { caseStudies, getCaseStudy } from "./caseStudies";
@@ -194,7 +195,7 @@ export const pricingContent = {
   items: [
     {
       name: "Landing para conseguir contactos",
-      price: "desde 300 €",
+      price: getPriceLabel("landing", "es"),
       description:
         "Una página clara: quién eres, qué ofreces y cómo escribirte. Pensada para empresas que necesitan que les contacten — del tamaño que sean.",
       includes: [
@@ -334,7 +335,7 @@ export const faqContent = {
     {
       question: "¿Cuánto cuesta una web?",
       answer:
-        "Una landing parte desde 300 €. Proyectos mayores se presupuestan según alcance.",
+        `Una landing parte ${getPriceLabel("landing", "es")}. Proyectos mayores se presupuestan según alcance.`,
     },
     {
       question: "¿Cuánto tarda?",
@@ -406,7 +407,7 @@ export const servicePages: SeoLanding[] = [
     intro:
       "Si alguien llega desde Google o desde un enlace, en pocos segundos debería saber qué ofreces y cómo pedirte presupuesto. Diseño la página alrededor de ese contacto — no alrededor de relleno genérico.",
     points: [
-      "Landing desde 300 €, con formulario o WhatsApp",
+      `Landing ${getPriceLabel("landing", "es")}, con formulario o WhatsApp`,
       "Web de varias secciones si tu empresa lo necesita",
       "Mensaje, estructura y llamada a la acción claros",
       "Publicación y dominio si lo necesitas",
@@ -486,7 +487,7 @@ export const servicePages: SeoLanding[] = [
     points: [
       "Una página, un mensaje, una llamada a la acción",
       "Formulario o WhatsApp visibles desde el primer scroll",
-      "Desde 300 €, con publicación si la necesitas",
+      `${getPriceLabel("landing", "es")}, con publicación si la necesitas`,
       "Enfocada en contactos, no en relleno",
     ],
     cta: "Pedir presupuesto para tu landing",
