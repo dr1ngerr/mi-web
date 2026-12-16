@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Fraunces, Inter } from "next/font/google";
+import "../fonts.css";
 import { Analytics } from "@vercel/analytics/next";
 import { CookieConsent } from "@/components/CookieConsent";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,21 +12,6 @@ type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 };
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  preload: true,
-  adjustFontFallback: true,
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  style: ["normal", "italic"],
-});
 
 const siteUrl = "https://www.andreibenedec.com";
 const siteCopy: Record<Locale, { title: string; description: string; openGraphLocale: string }> = {
@@ -106,7 +91,7 @@ export default async function RootLayout({ children, params }: Props) {
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={locale} className={`${inter.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body
         className="min-h-screen overflow-x-clip bg-paper pb-20 font-sans text-ink antialiased md:pb-0"
         suppressHydrationWarning

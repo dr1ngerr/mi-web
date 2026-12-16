@@ -39,28 +39,13 @@ export function proxy(request: NextRequest) {
   const firstSegment = pathname.split("/").filter(Boolean)[0];
 
   if (isLocale(firstSegment)) {
-    const rest = pathname.slice(firstSegment.length + 1).replace(/^\/+/, "");
-    const unprefixedPath = rest ? `/${rest}` : "/";
-
-    if (firstSegment === "es") {
-      const destination = request.nextUrl.clone();
-      destination.pathname = unprefixedPath;
-      return withLocaleCookie(NextResponse.redirect(destination), "es");
-    }
-
     return withLocaleCookie(NextResponse.next(), firstSegment);
   }
 
   const locale = preferredLocale(request);
-  if (locale !== "es") {
-    const destination = request.nextUrl.clone();
-    destination.pathname = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
-    return withLocaleCookie(NextResponse.redirect(destination), locale);
-  }
-
   const destination = request.nextUrl.clone();
-  destination.pathname = pathname === "/" ? "/es" : `/es${pathname}`;
-  return withLocaleCookie(NextResponse.rewrite(destination), "es");
+  destination.pathname = pathname === "/" ? "/"+locale : "/"+locale+pathname;
+  return withLocaleCookie(NextResponse.redirect(destination), locale);
 }
 
 export const config = {

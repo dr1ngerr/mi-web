@@ -5,11 +5,29 @@ import { createPageMetadata } from "@/lib/seo";
 export const generateMetadata = createPageMetadata({
     title: "Aviso legal | Andrei Benedec",
     description: "Datos del titular y condiciones de uso de andreibenedec.com.",
+    localized: { en: { title: "Legal notice", description: "Under Spanish Law 34/2002 (LSSI), the website operator is identified below." }, ro: { title: "Informații juridice", description: "Conform Legii spaniole 34/2002 (LSSI), datele titularului site-ului sunt indicate mai jos." } },
     path: "/aviso-legal",
     robots: { index: false, follow: true },
 });
 
-export default function AvisoLegalPage() {
+export default async function AvisoLegalPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (locale === "en" || locale === "ro") {
+    const [title, ...paragraphs] = locale === "en" ? [
+  "Legal notice",
+  "Under Spanish Law 34/2002 (LSSI), the website operator is identified below.",
+  "This website describes web development, automation and custom software services. Visitors must use it lawfully and avoid disrupting its operation.",
+  "Unless otherwise stated, the operator owns the text, design and code. Reproduction requires permission. Prices are indicative. The written proposal accepted for each project sets the binding terms.",
+  "I aim to keep information accurate and current. I am not responsible for content on linked external sites. Spanish law applies."
+] : [
+  "Informații juridice",
+  "Conform Legii spaniole 34/2002 (LSSI), datele titularului site-ului sunt indicate mai jos.",
+  "Site-ul prezintă servicii de dezvoltare web, automatizare și software la comandă. Vizitatorii trebuie să îl folosească legal și să evite afectarea funcționării sale.",
+  "Dacă nu se precizează altfel, textele, grafica și codul aparțin titularului. Reproducerea necesită acord. Prețurile sunt orientative. Oferta acceptată în scris pentru fiecare proiect stabilește condițiile obligatorii.",
+  "Urmăresc ca informațiile să fie corecte și actuale. Nu răspund pentru conținutul site-urilor externe accesate prin linkuri. Se aplică legea spaniolă."
+];
+    return <LegalPage title={title} locale={locale}>{paragraphs.map(text => <p key={text}>{text}</p>)}<LegalHolder locale={locale} /><p><Link href={"/"+locale+"/privacidad"}>{locale === "en" ? "Privacy policy" : "Confidențialitate"}</Link> · <Link href={"/"+locale+"/cookies"}>Cookies</Link></p></LegalPage>;
+  }
   return (
     <LegalPage title="Aviso legal">
       <p>

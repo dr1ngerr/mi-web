@@ -53,7 +53,7 @@ export function Navbar() {
   // Marca en el menú el apartado que se está viendo
   useEffect(() => {
     const path = window.location.pathname.replace(/\/$/, "") || "/";
-    if (path !== "/" && path !== "/en" && path !== "/ro") return;
+    if (path !== "/es" && path !== "/" && path !== "/en" && path !== "/ro") return;
 
     const ids = ["servicios", "caso", "precios", "sobre-mi", "faq", "contacto"];
     const visible = new Map<string, boolean>();

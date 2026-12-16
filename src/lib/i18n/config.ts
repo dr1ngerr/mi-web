@@ -26,10 +26,10 @@ export function pathWithoutLocale(pathname: string): string {
   return path ? `/${path}` : "/";
 }
 
-/** Spanish keeps the existing URLs; English and Romanian get a locale prefix. */
+/** Canonical URLs include the language for every supported locale. */
 export function localizedPath(pathname: string, locale: Locale): string {
   const path = pathWithoutLocale(pathname);
-  return locale === DEFAULT_LOCALE ? path : path === "/" ? `/${locale}` : `/${locale}${path}`;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
 export function languageAlternates(pathname: string): Record<Locale, string> {
