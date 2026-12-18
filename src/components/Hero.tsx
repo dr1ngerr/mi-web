@@ -15,10 +15,10 @@ export function Hero() {
 
   return (
     <section className="relative overflow-x-clip">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-24 pb-10 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-x-10 lg:gap-y-5 lg:px-8 lg:pt-24 lg:pb-5">
-        <div>
+      <div className="mx-auto grid max-w-6xl lg:min-h-dvh lg:grid-rows-[1fr_auto] items-center gap-6 px-4 pt-[clamp(5rem,11svh,7rem)] pb-10 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-x-10 lg:gap-y-5 lg:px-8 lg:pb-5">
+        <div className="flex min-h-[calc(100svh-12rem)] flex-col items-start justify-center lg:min-h-0">
           <h1
-            className="animate-rise font-display text-[2.6rem] leading-[1.03] font-medium tracking-tight text-ink sm:text-6xl lg:text-[3.6rem]"
+            className="animate-rise font-display text-[clamp(2rem,10vw,3.75rem)] leading-[1.03] font-medium tracking-tight text-ink sm:text-6xl lg:text-[clamp(2.875rem,min(5vw,7.5svh),4rem)]"
             style={{ animationDelay: "80ms" }}
           >
             {t.hero.titleA} <em className="font-normal text-wine italic">{t.hero.titleB}</em>
@@ -32,7 +32,7 @@ export function Hero() {
           </p>
 
           <div
-            className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="animate-rise mt-[clamp(1rem,3.5svh,2rem)] flex w-full flex-col gap-3 sm:flex-row sm:items-center"
             style={{ animationDelay: "240ms" }}
           >
             <Button href="/#contacto" variant="primary" className="min-h-13 px-7 text-base">
@@ -52,7 +52,7 @@ export function Hero() {
           </div>
 
           <ul
-            className="animate-rise mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6"
+            className="animate-rise mt-[clamp(1rem,3.5svh,2rem)] flex flex-col gap-1.5 sm:gap-y-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6"
             style={{ animationDelay: "320ms" }}
           >
             {t.hero.trust.map((item) => (
@@ -65,7 +65,7 @@ export function Hero() {
 
           <Link
             href="/proyectos/gestion-personal"
-            className="animate-rise group mt-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-soft transition-colors hover:text-ink"
+            className="animate-rise group mt-4 sm:mt-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-soft transition-colors hover:text-ink"
             style={{ animationDelay: "400ms" }}
           >
             <span className="font-semibold">
