@@ -9,6 +9,7 @@ import { CONTACT_PREFILL_EVENT, type ContactPrefill } from "@/lib/contactPrefill
 import type { NeedKey } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { AmbientVideo } from "./AmbientVideo";
 import { useLanguage } from "./LanguageProvider";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -124,7 +125,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
   }
 
   return (
-    <section ref={contactSection} id="contacto" className="bg-ink py-14 pb-24 text-paper sm:py-20">
+    <section ref={contactSection} id="contacto" className="relative isolate overflow-hidden bg-ink py-14 pb-24 text-paper sm:py-20">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-8">
         <div className="lg:pt-2">
           <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-blush uppercase">
@@ -311,6 +312,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
           )}
         </div>
       </div>
+      <AmbientVideo />
     </section>
   );
 }

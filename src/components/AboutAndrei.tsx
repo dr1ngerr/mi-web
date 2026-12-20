@@ -3,6 +3,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { siteConfig } from "@/lib/content";
 import { Button } from "./Button";
+import { AmbientVideo } from "./AmbientVideo";
 import { useLanguage } from "./LanguageProvider";
 
 export function AboutAndrei({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
@@ -14,7 +15,7 @@ export function AboutAndrei({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
         <div className="relative mx-auto w-full max-w-sm">
           <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-wine" />
-          <div className="relative rounded-[2rem] bg-ink p-7 text-paper sm:p-8">
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink p-7 text-paper sm:p-8">
             <span
               aria-hidden
               className="flex h-16 w-16 items-center justify-center rounded-full bg-paper font-display text-2xl font-semibold text-ink"
@@ -31,6 +32,7 @@ export function AboutAndrei({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
                 </li>
               ))}
             </ul>
+            <AmbientVideo />
           </div>
         </div>
 
