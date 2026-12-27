@@ -141,6 +141,27 @@ code {
   animation: fade-in 0.2s ease-out;
 }
 
+/* Aviso de cookies: barra pegada abajo que reserva su hueco y no tapa nada */
+.cookie-bar {
+  animation: cookie-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+@keyframes cookie-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+body:has(.cookie-bar) {
+  padding-bottom: calc(10rem + env(safe-area-inset-bottom, 0px));
+}
+body:has(.cookie-bar) .whatsapp-float {
+  margin-bottom: 6.75rem;
+}
+@media (min-width: 768px) {
+  body:has(.cookie-bar) {
+    padding-bottom: 5rem;
+  }
+}
+
 /* ---------- Demo «De una consulta a un trabajo organizado» ---------- */
 
 /* Se ajusta entera a la pantalla y entra y sale con un fundido */

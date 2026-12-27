@@ -22,8 +22,8 @@ function GitHubIcon({ className }: { className?: string }) {
   );
 }
 
-const linkClasses = "text-sm text-paper/60 transition-colors hover:text-blush";
-const legalLinkClasses = "text-xs text-paper/45 transition-colors hover:text-blush";
+const linkClasses = "text-sm text-paper/75 transition-colors hover:text-blush";
+const legalLinkClasses = "text-xs text-paper/70 transition-colors hover:text-blush";
 
 export function Footer() {
   const { t, locale } = useLanguage();
@@ -52,7 +52,7 @@ export function Footer() {
               </span>
               <span className="text-base font-semibold">{siteConfig.name}</span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm text-paper/55">{t.footer.basedIn}</p>
+            <p className="mt-4 max-w-xs text-sm text-paper/75">{t.footer.basedIn}</p>
             <a
               href={`mailto:${siteConfig.email}`}
               onClick={() => trackEvent("email_click", { placement: "footer" })}
@@ -83,7 +83,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-bold tracking-[0.18em] text-paper/45 uppercase">
+            <p className="text-xs font-bold tracking-[0.18em] text-paper/70 uppercase">
               {t.footer.servicesTitle}
             </p>
             <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
@@ -91,7 +91,7 @@ export function Footer() {
                 <li key={page.slug}>
                   <Link
                     href={`/${locale}/${page.slug}`}
-                    className="text-sm text-paper/60 transition-colors hover:text-paper"
+                    className="text-sm text-paper/75 transition-colors hover:text-paper"
                   >
                     {locale === "es" ? page.title : page.localized[locale].title}
                   </Link>
@@ -101,7 +101,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-bold tracking-[0.18em] text-paper/45 uppercase">
+            <p className="text-xs font-bold tracking-[0.18em] text-paper/70 uppercase">
               {t.footer.navTitle}
             </p>
             <ul className="mt-4 space-y-2.5">
@@ -117,7 +117,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-paper/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-paper/45" suppressHydrationWarning>
+          <p className="text-xs text-paper/70" suppressHydrationWarning>
             © {new Date().getFullYear()} {siteConfig.name}. {t.footer.rights}
           </p>
           <nav aria-label={t.footer.legalTitle}>

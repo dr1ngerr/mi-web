@@ -674,7 +674,7 @@ const es: Dictionary = {
     cookieSettings: "Configurar cookies",
   },
   cookies: {
-    text: "Uso cookies opcionales de medición para saber cómo se usa la web. Solo se activan si aceptas.",
+    text: "Uso cookies opcionales para medir las visitas. Solo se activan si las aceptas.",
     accept: "Aceptar",
     reject: "Rechazar",
     more: "Más información",
@@ -1154,7 +1154,7 @@ const en: Dictionary = {
     cookieSettings: "Cookie settings",
   },
   cookies: {
-    text: "I use optional analytics cookies to understand how the site is used. They only run if you accept.",
+    text: "I use optional cookies to measure visits. They only run if you accept them.",
     accept: "Accept",
     reject: "Reject",
     more: "More info",
@@ -1634,7 +1634,7 @@ const ro: Dictionary = {
     cookieSettings: "Setări cookie-uri",
   },
   cookies: {
-    text: "Folosesc cookie-uri opționale de măsurare ca să înțeleg cum e folosit site-ul. Se activează doar dacă accepți.",
+    text: "Folosesc cookie-uri opționale pentru a măsura vizitele. Se activează doar dacă le accepți.",
     accept: "Accept",
     reject: "Refuz",
     more: "Mai multe",

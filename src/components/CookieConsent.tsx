@@ -41,29 +41,28 @@ export function CookieConsent() {
         <div
           role="region"
           aria-label={t.footer.cookies}
-          className="fixed inset-x-3 bottom-20 z-[60] rounded-2xl border border-line bg-card p-5 shadow-xl md:right-4 md:bottom-4 md:left-auto md:max-w-md"
+          className="cookie-bar fixed inset-x-0 bottom-0 z-[60] border-t border-white/10 bg-ink pb-[env(safe-area-inset-bottom)] text-paper shadow-[0_-16px_40px_-20px_rgb(23_20_15/0.55)]"
         >
-          <p className="text-sm leading-relaxed text-ink">
-            {t.cookies.text}{" "}
-            <Link href={`/${locale}/cookies`} className="font-medium text-wine underline underline-offset-2">
-              {t.cookies.more}
-            </Link>
-          </p>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => saveConsent("rejected")}
-              className="min-h-11 rounded-full border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-paper-deep"
-            >
-              {t.cookies.reject}
-            </button>
-            <button
-              type="button"
-              onClick={() => saveConsent("accepted")}
-              className="min-h-11 rounded-full border border-line bg-card px-4 text-sm font-semibold text-ink hover:bg-paper-deep"
-            >
-              {t.cookies.accept}
-            </button>
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-8 md:py-3.5 lg:px-8">
+            <p className="text-sm leading-relaxed">
+              {t.cookies.text}{" "}
+              <Link href={`/${locale}/cookies`} className="font-semibold whitespace-nowrap underline decoration-blush decoration-2 underline-offset-4 hover:text-blush">
+                {t.cookies.more}
+              </Link>
+            </p>
+            {/* Mismo peso visual para las dos opciones: rechazar debe ser tan fácil como aceptar */}
+            <div className="grid shrink-0 grid-cols-2 gap-2.5">
+              {([["rejected", t.cookies.reject], ["accepted", t.cookies.accept]] as const).map(([choice, label]) => (
+                <button
+                  key={choice}
+                  type="button"
+                  onClick={() => saveConsent(choice)}
+                  className="min-h-11 rounded-full bg-paper px-7 text-sm font-semibold text-ink transition-colors hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       )}
