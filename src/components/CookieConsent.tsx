@@ -9,7 +9,7 @@ import { useLanguage } from "./LanguageProvider";
 const GA_MEASUREMENT_ID = "G-6271J0XRJ0";
 
 export function CookieConsent() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const consent = useSyncExternalStore<Consent | "server">(
     subscribeConsent,
     getConsent,
@@ -45,7 +45,7 @@ export function CookieConsent() {
         >
           <p className="text-sm leading-relaxed text-ink">
             {t.cookies.text}{" "}
-            <Link href="/cookies" className="font-medium text-wine underline underline-offset-2">
+            <Link href={`/${locale}/cookies`} className="font-medium text-wine underline underline-offset-2">
               {t.cookies.more}
             </Link>
           </p>

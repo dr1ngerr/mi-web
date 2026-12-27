@@ -1,10 +1,12 @@
 import { ImageResponse } from "next/og";
+import { ogFonts } from "@/lib/ogFonts";
 
-export const alt = "Andrei Benedec — Desarrollo web y automatización con IA";
+export const alt = "Andrei Benedec: webs que consiguen clientes y sistemas que te devuelven horas";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+/** Lo que se ve al compartir la web por WhatsApp, LinkedIn o email. */
+export default async function OpenGraphImage() {
   return new ImageResponse(
     (
       <div
@@ -14,46 +16,42 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px",
-          background: "linear-gradient(145deg, #f8fafc 0%, #e0f2fe 45%, #f1f5f9 100%)",
-          color: "#0f172a",
-          fontFamily: "system-ui, sans-serif",
+          padding: "60px 72px",
+          background: "#f6f3ee",
+          color: "#17140f",
+          fontFamily: "Inter",
+          borderBottom: "20px solid #8c1d2f",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            width: 80,
-            height: 8,
-            borderRadius: 999,
-            background: "linear-gradient(90deg, #0284c7, #0d9488)",
-          }}
-        />
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 64, fontWeight: 800, letterSpacing: -1.5 }}>
-            Andrei Benedec
-          </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 30 }}>
           <div
             style={{
-              fontSize: 34,
-              fontWeight: 700,
-              lineHeight: 1.25,
-              maxWidth: 920,
-              color: "#1e293b",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 64,
+              height: 64,
+              borderRadius: 18,
+              background: "#17140f",
+              color: "#f6f3ee",
+              fontFamily: "Fraunces",
+              fontSize: 27,
             }}
           >
-            Desarrollo web y automatización con IA para empresas
+            AB
           </div>
-          <div style={{ fontSize: 24, color: "#475569", maxWidth: 860, lineHeight: 1.4 }}>
-            Webs que generan contactos. Automatización que ahorra tiempo. Software a
-            medida.
-          </div>
+          Andrei Benedec
         </div>
-        <div style={{ fontSize: 22, fontWeight: 600, color: "#0369a1" }}>
-          andreibenedec.com
+        <div style={{ display: "flex", flexDirection: "column", fontFamily: "Fraunces", fontSize: 74, lineHeight: 1.06, letterSpacing: -2.5 }}>
+          <div>Webs que consiguen clientes.</div>
+          <div style={{ color: "#8c1d2f", fontFamily: "Fraunces Italic" }}>Sistemas que te devuelven horas.</div>
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#4a443b" }}>
+          <div>Auditoría gratis y precio cerrado por escrito</div>
+          <div style={{ color: "#17140f" }}>andreibenedec.com</div>
         </div>
       </div>
     ),
-    { ...size },
+    { ...size, fonts: await ogFonts() },
   );
 }

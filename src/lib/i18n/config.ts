@@ -32,8 +32,10 @@ export function localizedPath(pathname: string, locale: Locale): string {
   return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
-export function languageAlternates(pathname: string): Record<Locale, string> {
+/** Versiones por idioma para hreflang; x-default apunta al español. */
+export function languageAlternates(pathname: string): Record<Locale | "x-default", string> {
   return {
+    "x-default": localizedPath(pathname, DEFAULT_LOCALE),
     es: localizedPath(pathname, "es"),
     en: localizedPath(pathname, "en"),
     ro: localizedPath(pathname, "ro"),

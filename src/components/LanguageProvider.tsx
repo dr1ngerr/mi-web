@@ -1,54 +1,25 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
-import { dictionaries, type Dictionary } from "@/lib/i18n/dictionaries";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import type { Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-type LanguageContextValue = {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-  t: Dictionary;
-};
+type LanguageContextValue = { locale: Locale; t: Dictionary };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+/** El servidor pasa solo los textos del idioma de la ruta: el navegador no descarga los otros dos. */
 export function LanguageProvider({
   children,
-  initialLocale = DEFAULT_LOCALE,
+  locale,
+  dictionary,
 }: {
   children: ReactNode;
-  initialLocale?: Locale;
+  locale: Locale;
+  dictionary: Dictionary;
 }) {
-  const [locale, setLocaleState] = useState<Locale>(initialLocale);
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
-
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-  }, []);
-
-  const value = useMemo(
-    () => ({
-      locale,
-      setLocale,
-      t: dictionaries[locale],
-    }),
-    [locale, setLocale],
-  );
-
-  return (
-    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
-  );
+  const value = useMemo(() => ({ locale, t: dictionary }), [locale, dictionary]);
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

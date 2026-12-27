@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/content";
 import { trackEvent } from "@/lib/analytics";
 import { HeroFlow } from "./HeroFlow";
 import { Button } from "./Button";
+import { CaseLink } from "./CaseLink";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { useLanguage } from "./LanguageProvider";
 
 export function Hero() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   return (
     <section className="relative overflow-x-clip">
@@ -35,7 +35,7 @@ export function Hero() {
             className="animate-rise mt-[clamp(1rem,3.5svh,2rem)] flex w-full flex-col gap-3 sm:flex-row sm:items-center"
             style={{ animationDelay: "240ms" }}
           >
-            <Button href="/#contacto" variant="primary" className="min-h-13 px-7 text-base">
+            <Button href={`/${locale}#contacto`} variant="primary" className="min-h-13 px-7 text-base">
               {t.hero.primaryCta}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Button>
@@ -63,17 +63,7 @@ export function Hero() {
             ))}
           </ul>
 
-          <Link
-            href="/proyectos/gestion-personal"
-            className="animate-rise group mt-4 sm:mt-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-soft transition-colors hover:text-ink"
-            style={{ animationDelay: "400ms" }}
-          >
-            <span className="font-semibold">
-              {t.hero.cardValue}
-            </span>
-            {t.hero.cardLabel}
-            <ArrowUpRight className="h-4 w-4 text-wine transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          <CaseLink className="animate-rise mt-[clamp(1rem,3svh,1.75rem)]" style={{ animationDelay: "400ms" }} />
         </div>
 
         <div className="min-w-0 lg:order-last lg:col-span-2">

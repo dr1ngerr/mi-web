@@ -1,4 +1,4 @@
-import { siteUrl } from "@/content/site";
+import { siteConfig, siteUrl } from "@/content/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../fonts.css";
@@ -7,6 +7,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { JsonLd } from "@/components/JsonLd";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { isLocale, localeOptions, type Locale } from "@/lib/i18n/config";
+import { dictionaries } from "@/lib/i18n/dictionaries";
 import "../globals.css";
 
 type Props = {
@@ -91,6 +92,13 @@ export default async function RootLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
+  const { testimonials, ...texts } = dictionaries[locale];
+  const dictionary = {
+    ...texts,
+    // Las opiniones desactivadas no deben llegar al código de la página
+    testimonials: { ...testimonials, items: siteConfig.showTestimonials ? testimonials.items : [] },
+  };
+
   return (
     <html lang={locale} suppressHydrationWarning>
       <body
@@ -98,7 +106,7 @@ export default async function RootLayout({ children, params }: Props) {
         suppressHydrationWarning
       >
         <JsonLd />
-        <LanguageProvider initialLocale={locale}>
+        <LanguageProvider locale={locale} dictionary={dictionary}>
           {children}
           <CookieConsent />
         </LanguageProvider>

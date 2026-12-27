@@ -82,7 +82,7 @@ export const caseStudies: CaseStudy[] = [
         alt: "Listado de personas y fichas de empleado",
         title: "Personas / empleados",
         explanation:
-          "200 personas gestionadas desde la misma herramienta. Alta, datos y vínculo con centro y rol — sin Excel paralelo.",
+          "Cerca de 200 personas gestionadas desde la misma herramienta. Alta, datos y vínculo con centro y rol — sin Excel paralelo.",
       },
       {
         src: "/portfolio/gestion-personal/04-turnos-horarios.png",

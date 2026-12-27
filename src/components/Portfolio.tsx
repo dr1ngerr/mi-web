@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Maximize2, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Maximize2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { caseStudies } from "@/lib/caseStudies";
 import { isProjectSlug, projectDictionaries } from "@/lib/i18n/projects";
@@ -64,6 +65,14 @@ export function Portfolio({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
                     <p className="mt-1.5 text-sm leading-relaxed text-white">{t.work.after}</p>
                   </div>
                 </div>
+
+                <Link
+                  href={`/${locale}/proyectos/${study.slug}`}
+                  className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-semibold text-ink transition-colors hover:bg-white"
+                >
+                  {t.work.cta}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </Link>
               </div>
 
               <div>

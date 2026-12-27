@@ -10,6 +10,9 @@ import { createPageMetadata } from "@/lib/seo";
 const Services = dynamic(() =>
   import("@/components/Services").then((mod) => mod.Services),
 );
+const Demos = dynamic(() =>
+  import("@/components/Demos").then((mod) => mod.Demos),
+);
 const Portfolio = dynamic(() =>
   import("@/components/Portfolio").then((mod) => mod.Portfolio),
 );
@@ -66,6 +69,7 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
+        <Demos />
         <Portfolio />
         <Differentiation />
         <Process />

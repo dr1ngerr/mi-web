@@ -1,15 +1,20 @@
 "use client";
 
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import type { ServiceKey } from "@/lib/i18n/dictionaries";
 import { SectionHeading } from "./SectionHeading";
 import { useLanguage } from "./LanguageProvider";
 
-// Cada tarjeta se explica sola: sin enlaces a páginas aparte
 const serviceOrder: ServiceKey[] = ["web", "automatizacion", "software"];
+const serviceSlugs: Record<ServiceKey, string> = {
+  web: "desarrollo-web",
+  automatizacion: "automatizacion",
+  software: "desarrollo-software",
+};
 
 export function Services() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   return (
     <section id="servicios" className="py-14 sm:py-20">
@@ -20,12 +25,12 @@ export function Services() {
           subtitle={t.services.subtitle}
         />
 
-        <ol className="mt-10 grid gap-4 lg:grid-cols-3 lg:grid-rows-[repeat(5,auto)] lg:gap-y-0">
+        <ol className="mt-10 grid gap-4 lg:grid-cols-3 lg:grid-rows-[repeat(6,auto)] lg:gap-y-0">
           {serviceOrder.map((key, index) => {
             const item = t.services.items[key];
 
             return (
-              <li key={key} className="flex h-full flex-col rounded-3xl border border-line bg-card p-6 lg:row-span-5 lg:grid lg:grid-rows-subgrid">
+              <li key={key} className="group relative flex h-full flex-col rounded-3xl transition-shadow duration-300 hover:shadow-[0_24px_48px_-32px_rgb(23_20_15/0.35)] border border-line bg-card p-6 lg:row-span-6 lg:grid lg:grid-rows-subgrid">
                 <span className="font-display text-4xl leading-none font-light text-wine/40">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -46,6 +51,16 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
+
+                {/* El enlace ocupa toda la tarjeta */}
+                <Link
+                  href={`/${locale}/${serviceSlugs[key]}`}
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-wine underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-3xl"
+                >
+                  {t.services.see}
+                  <span className="sr-only">: {item.offer}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </Link>
               </li>
             );
           })}

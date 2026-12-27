@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# andreibenedec.com
 
-## Getting Started
+Web profesional de [Andrei Benedec](https://www.andreibenedec.com): páginas web, automatización con IA y software a medida para empresas de La Rioja y toda España.
 
-First, run the development server:
+Está en español, inglés y rumano, y hecha con Next.js 16, React 19, TypeScript y Tailwind CSS 4.
+
+## Qué incluye
+
+- Portada, páginas de servicio, caso real y páginas legales.
+- Tres webs de ejemplo navegables en `/demos` (bodega, fisioterapia y reformas). Son negocios ficticios, etiquetados como tales y fuera de Google.
+- Calculadora del coste de una tarea manual, que lleva sus datos al formulario.
+- Formulario que guarda cada solicitud en Supabase y avisa por email, con panel privado para gestionarlas.
+- SEO por idioma, datos estructurados, sitemap y `llms.txt`.
+
+## Desarrollo
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre <http://localhost:3000>. Antes de subir cambios:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test
+npx tsc --noEmit
+npm run lint
+npx next build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Dónde se cambia cada cosa
 
-## Learn More
+| Qué | Archivo |
+| --- | --- |
+| Precios | `src/lib/pricing.ts` |
+| Contacto, redes y datos legales | `src/content/site.ts` |
+| Textos de la portada en los tres idiomas | `src/lib/i18n/dictionaries.ts` |
+| Páginas de servicio | `src/content/services.ts` |
+| Preguntas y calculadora de esas páginas | `src/content/servicePages.ts` |
+| Webs de ejemplo | `src/content/demos.ts` y `src/components/demos/` |
+| Caso real | `src/lib/i18n/projects.ts` |
 
-To learn more about Next.js, take a look at the following resources:
+## Variables de entorno
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Para qué |
+| --- | --- |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Guardar las solicitudes (obligatorias para el formulario) |
+| `SOLICITUDES_ADMIN_EMAIL` | Email con acceso al panel `/solicitudes` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Envío de avisos por email |
+| `CONTACT_TO` | Destinatario de los avisos, si es distinto de `SMTP_USER` |

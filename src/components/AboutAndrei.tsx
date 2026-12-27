@@ -8,7 +8,7 @@ import { useLanguage } from "./LanguageProvider";
 
 export function AboutAndrei({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
   const Heading = as;
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   return (
     <section id="sobre-mi" className="bg-paper-deep py-14 sm:py-20">
@@ -48,7 +48,7 @@ export function AboutAndrei({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
           <p className="mt-3 text-base leading-relaxed text-ink-soft">{t.about.story2}</p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button href="/#contacto" className="px-6 text-base">
+            <Button href={`/${locale}#contacto`} className="px-6 text-base">
               {t.about.cta}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Button>

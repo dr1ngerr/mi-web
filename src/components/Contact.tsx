@@ -21,17 +21,17 @@ const needOptions: { key: NeedKey; Icon: typeof Globe }[] = [
   { key: "unsure", Icon: CircleQuestionMark },
 ];
 
-const emptyForm = { need: "" as NeedKey | "", name: "", email: "", message: "", website: "" };
+const emptyForm = { need: "" as NeedKey | "", name: "", email: "", site: "", message: "", website: "" };
 
 const inputClasses =
   "mt-1.5 min-h-11 w-full rounded-xl border border-line bg-paper/60 px-3.5 py-2.5 text-[0.95rem] text-ink transition-colors duration-200 placeholder:text-ink-mute/80 hover:border-ink/25 focus:border-wine focus:bg-card focus:outline-none focus:ring-4 focus:ring-wine/10";
 
 const labelClasses = "block text-[0.8rem] font-semibold text-ink";
 
-export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
+export function Contact({ as = "h2", defaultNeed = "" }: { as?: "h1" | "h2"; defaultNeed?: NeedKey | "" } = {}) {
   const Heading = as;
-  const { t } = useLanguage();
-  const [form, setForm] = useState(emptyForm);
+  const { locale, t } = useLanguage();
+  const [form, setForm] = useState({ ...emptyForm, need: defaultNeed });
   const [status, setStatus] = useState<Status>("idle");
   const lastPrefill = useRef("");
   const submitting = useRef(false);
@@ -211,7 +211,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
                 </div>
               </fieldset>
 
-              <div className="grid gap-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className={labelClasses}>
                     {t.contact.name}
@@ -245,6 +245,25 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
                     placeholder={t.contact.emailPlaceholder}
                   />
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="site" className={labelClasses}>
+                  {t.contact.site} <span className="font-normal text-ink-mute">({t.contact.optional})</span>
+                </label>
+                <input
+                  id="site"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  maxLength={200}
+                  value={form.site}
+                  onChange={(e) => setForm({ ...form, site: e.target.value })}
+                  className={inputClasses}
+                  placeholder={t.contact.sitePlaceholder}
+                />
               </div>
 
               <div>
@@ -301,7 +320,7 @@ export function Contact({ as = "h2" }: { as?: "h1" | "h2" } = {}) {
                   <Lock className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
                   <span>
                     {t.contact.privacy}{" "}
-                    <Link href="/privacidad" className="font-medium text-wine underline underline-offset-2">
+                    <Link href={`/${locale}/privacidad`} className="font-medium text-wine underline underline-offset-2">
                       {t.contact.privacyLink}
                     </Link>
                     .

@@ -25,7 +25,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           availableScreenshotSrcs={availableScreenshotSrcs(study)}
         />
       </main>
-      <Contact />
+      <Contact defaultNeed="software" />
       <Footer />
       <WhatsAppFloat />
     </>

@@ -46,7 +46,7 @@ const flags: Record<Locale, (props: { className?: string }) => ReactNode> = {
 };
 
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
-  const { locale, setLocale, t } = useLanguage();
+  const { locale, t } = useLanguage();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -112,7 +112,6 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
                 <button
                   type="button"
                   onClick={() => {
-                    setLocale(option.code);
                     const targetPath = localizedPath(window.location.pathname, option.code);
                     const secure = window.location.protocol === "https:" ? "; Secure" : "";
                     document.cookie = `NEXT_LOCALE=${option.code}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;

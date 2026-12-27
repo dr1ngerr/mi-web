@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyPage } from "@/components/CaseStudyPage";
 import { caseStudies, getCaseStudy } from "@/lib/caseStudies";
+import { isProjectSlug, projectDictionaries } from "@/lib/i18n/projects";
 import { languageAlternates, localizedPath, isLocale, DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 
 type Props = {
@@ -18,17 +19,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = getCaseStudy(slug);
   if (!study) return { title: "Proyecto no encontrado" };
 
+  const copy = isProjectSlug(study.slug) ? projectDictionaries[locale][study.slug] : null;
+  const title = locale === "es" || !copy ? study.metaTitle : `${copy.title} | Andrei Benedec`;
+  const description = locale === "es" || !copy ? study.metaDescription : copy.teaser;
   const canonical = localizedPath(`/proyectos/${study.slug}`, locale);
   return {
-    title: study.metaTitle,
-    description: study.metaDescription,
+    title,
+    description,
     alternates: {
       canonical,
       languages: languageAlternates(`/proyectos/${study.slug}`),
     },
     openGraph: {
-      title: study.metaTitle,
-      description: study.metaDescription,
+      title,
+      description,
       url: canonical,
       type: "article",
       images: [
@@ -40,8 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: study.metaTitle,
-      description: study.metaDescription,
+      title,
+      description,
       images: [study.coverImage],
     },
   };

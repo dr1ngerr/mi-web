@@ -30,12 +30,12 @@ export function Footer() {
 
   // Todo se explica en la portada: el pie solo lleva a sus apartados
   const pageSections = [
-    { label: t.nav.services, href: "/#servicios" },
-    { label: t.nav.work, href: "/#caso" },
-    { label: t.nav.pricing, href: "/#precios" },
-    { label: t.nav.about, href: "/#sobre-mi" },
-    { label: t.faq.title, href: "/#faq" },
-    { label: t.contact.eyebrow, href: "/#contacto" },
+    { label: t.nav.services, href: `/${locale}#servicios` },
+    { label: t.nav.work, href: `/${locale}#trabajos` },
+    { label: t.nav.pricing, href: `/${locale}#precios` },
+    { label: t.nav.about, href: `/${locale}#sobre-mi` },
+    { label: t.faq.title, href: `/${locale}#faq` },
+    { label: t.contact.eyebrow, href: `/${locale}#contacto` },
   ];
 
   return (
@@ -43,7 +43,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[0.9fr_1.8fr_0.9fr] lg:gap-12">
           <div>
-            <Link href="/" className="flex items-center gap-2.5">
+            <Link href={`/${locale}`} className="flex items-center gap-2.5">
               <span
                 aria-hidden
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-paper font-display text-sm font-semibold text-ink"
@@ -117,23 +117,23 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-paper/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-paper/45">
-            © {siteConfig.year} {siteConfig.name}. {t.footer.rights}
+          <p className="text-xs text-paper/45" suppressHydrationWarning>
+            © {new Date().getFullYear()} {siteConfig.name}. {t.footer.rights}
           </p>
           <nav aria-label={t.footer.legalTitle}>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               <li>
-                <Link href="/aviso-legal" className={legalLinkClasses}>
+                <Link href={`/${locale}/aviso-legal`} className={legalLinkClasses}>
                   {t.footer.legalNotice}
                 </Link>
               </li>
               <li>
-                <Link href="/privacidad" className={legalLinkClasses}>
+                <Link href={`/${locale}/privacidad`} className={legalLinkClasses}>
                   {t.footer.privacy}
                 </Link>
               </li>
               <li>
-                <Link href="/cookies" className={legalLinkClasses}>
+                <Link href={`/${locale}/cookies`} className={legalLinkClasses}>
                   {t.footer.cookies}
                 </Link>
               </li>

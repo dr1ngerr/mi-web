@@ -6,17 +6,25 @@ import { cn } from "@/lib/utils";
 import { SectionHeading } from "./SectionHeading";
 import { useLanguage } from "./LanguageProvider";
 
-export function FAQ() {
+type FAQProps = {
+  title?: string;
+  /** null = sin subtítulo */
+  subtitle?: string | null;
+  items?: { question: string; answer: string }[];
+  tinted?: boolean;
+};
+
+export function FAQ({ title, subtitle, items, tinted = false }: FAQProps = {}) {
   const { t } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-14 sm:py-20">
+    <section id="faq" className={cn("py-14 sm:py-20", tinted && "bg-paper-deep")}>
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 lg:px-8">
-        <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} subtitle={t.faq.subtitle} />
+        <SectionHeading eyebrow={t.faq.eyebrow} title={title ?? t.faq.title} subtitle={subtitle === null ? undefined : (subtitle ?? t.faq.subtitle)} />
 
         <div className="divide-y divide-line border-y border-line">
-          {t.faq.items.map((item, index) => {
+          {(items ?? t.faq.items).map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
 

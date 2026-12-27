@@ -14,11 +14,11 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("");
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   const navLinks = [
     { label: t.nav.services, id: "servicios" },
-    { label: t.nav.work, id: "caso" },
+    { label: t.nav.work, id: "trabajos" },
     { label: t.nav.pricing, id: "precios" },
     { label: t.nav.about, id: "sobre-mi" },
     { label: t.nav.faq, id: "faq" },
@@ -55,7 +55,7 @@ export function Navbar() {
     const path = window.location.pathname.replace(/\/$/, "") || "/";
     if (path !== "/es" && path !== "/" && path !== "/en" && path !== "/ro") return;
 
-    const ids = ["servicios", "caso", "precios", "sobre-mi", "faq", "contacto"];
+    const ids = ["servicios", "trabajos", "caso", "precios", "sobre-mi", "faq", "contacto"];
     const visible = new Map<string, boolean>();
     let observer: IntersectionObserver | undefined;
 
@@ -68,8 +68,10 @@ export function Navbar() {
       observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
-          const next = ids.find((id) => visible.get(id)) ?? "";
-          setActiveId((current) => (current === next ? current : next));
+          const current = ids.find((id) => visible.get(id)) ?? "";
+          // Las webs de ejemplo y el caso real comparten apartado en el menú
+          const next = current === "caso" ? "trabajos" : current;
+          setActiveId((previous) => (previous === next ? previous : next));
         },
         { rootMargin: "-45% 0px -50% 0px" },
       );
@@ -104,7 +106,7 @@ export function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
-          href="/"
+          href={`/${locale}`}
           className="group flex min-w-0 items-center gap-3"
           onClick={() => setOpen(false)}
         >
@@ -130,7 +132,7 @@ export function Navbar() {
             return (
               <li key={link.id}>
                 <Link
-                  href={`/#${link.id}`}
+                  href={`/${locale}#${link.id}`}
                   aria-current={active ? "location" : undefined}
                   className={cn(
                     "relative inline-flex h-10 items-center rounded-full px-3 text-sm font-medium xl:px-4 transition-colors duration-200",
@@ -176,7 +178,7 @@ export function Navbar() {
             {navLinks.map((link) => (
               <li key={link.id} className="border-b border-line">
                 <Link
-                  href={`/#${link.id}`}
+                  href={`/${locale}#${link.id}`}
                   className="flex min-h-14 items-center font-display text-2xl text-ink transition-colors hover:text-wine"
                   onClick={() => setOpen(false)}
                 >

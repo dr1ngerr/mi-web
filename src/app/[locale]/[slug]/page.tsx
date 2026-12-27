@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { catalog } from "@/content/services";
 import { SeoLandingPage } from "@/components/SeoLandingPage";
-import { ServiceTranslation } from "@/components/ServiceTranslation";
 import { isLocale } from "@/lib/i18n/config";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -11,7 +10,7 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   const occupied = new Set([
-    "contacto", "proyectos", "sobre-mi", "solicitudes", "cookies", "privacidad", "aviso-legal",
+    "contacto", "proyectos", "sobre-mi", "solicitudes", "cookies", "privacidad", "aviso-legal", "demos",
   ]);
 
   return catalog.map(({ slug, localized, title, metaTitle, metaDescription, headline, intro, points, cta }) => {
@@ -49,15 +48,5 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ServicePage({ params }: Props) {
   const { page, locale } = await resolvePage(params);
-  if (locale === "es") return <SeoLandingPage page={page} />;
-
-  const copy = page.localized[locale];
-  return (
-    <ServiceTranslation
-      locale={locale}
-      title={copy.title}
-      intro={copy.description}
-      service={page.service}
-    />
-  );
+  return <SeoLandingPage page={page} locale={locale} />;
 }

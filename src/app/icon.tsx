@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
+import { ogFonts } from "@/lib/ogFonts";
 
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
-export default function Icon() {
+export default async function Icon() {
   return new ImageResponse(
     (
       <div
@@ -13,17 +14,16 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#4338ca",
-          color: "#ffffff",
-          fontSize: 18,
-          fontWeight: 700,
-          fontFamily: "system-ui, sans-serif",
-          borderRadius: 6,
+          background: "#17140f",
+          color: "#f6f3ee",
+          fontSize: 15,
+          fontFamily: "Fraunces",
+          borderRadius: 7,
         }}
       >
         AB
       </div>
     ),
-    { ...size },
+    { ...size, fonts: await ogFonts() },
   );
 }

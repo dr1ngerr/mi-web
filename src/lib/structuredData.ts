@@ -4,6 +4,7 @@ import { siteUrl } from "@/content/site";
  * Todo sale de los mismos textos y precios que muestra la web, para que nunca se contradigan.
  */
 import { siteConfig, servicePages, localLandings, type SeoLanding } from "@/lib/content";
+import type { Locale } from "@/lib/i18n/config";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 
 export { siteUrl };
@@ -143,8 +144,11 @@ export const faqPage = {
 };
 
 /** Datos de una página de servicio o de zona: el servicio y su ruta de migas de pan. */
-export function landingGraph(page: SeoLanding) {
-  const url = `${siteUrl}/${page.slug}`;
+export function landingGraph(page: SeoLanding, locale: Locale) {
+  const home = `${siteUrl}/${locale}`;
+  const url = `${home}/${page.slug}`;
+  const nameOf = (item: SeoLanding) => (locale === "es" ? item.title : item.localized[locale].title);
+  const name = nameOf(page);
   const isLocal = localLandings.some((item) => item.slug === page.slug);
   const parent = isLocal ? servicePages.find((item) => `/${item.slug}` === page.relatedHref) : undefined;
 
@@ -152,21 +156,21 @@ export function landingGraph(page: SeoLanding) {
     {
       "@type": "Service",
       "@id": `${url}#service`,
-      name: page.title,
-      description: page.metaDescription,
+      name,
+      description: locale === "es" ? page.metaDescription : page.localized[locale].description,
       url,
-      serviceType: page.title,
+      serviceType: name,
       provider: { "@id": `${siteUrl}/#business` },
       areaServed: isLocal ? areaServed.slice(0, 2) : areaServed,
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
+        { "@type": "ListItem", position: 1, name: dictionaries[locale].nav.home, item: home },
         ...(parent
-          ? [{ "@type": "ListItem", position: 2, name: parent.title, item: `${siteUrl}/${parent.slug}` }]
+          ? [{ "@type": "ListItem", position: 2, name: nameOf(parent), item: `${home}/${parent.slug}` }]
           : []),
-        { "@type": "ListItem", position: parent ? 3 : 2, name: page.title, item: url },
+        { "@type": "ListItem", position: parent ? 3 : 2, name, item: url },
       ],
     },
   ];

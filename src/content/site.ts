@@ -10,7 +10,6 @@ export const siteConfig = {
   github: "https://github.com/dr1ngerr",
   location: "La Rioja",
   locationShort: "La Rioja",
-  year: 2026,
   /** Actívalo solo con permiso escrito de cada cliente (ver testimonials en i18n/dictionaries.ts). */
   showTestimonials: false,
 };
